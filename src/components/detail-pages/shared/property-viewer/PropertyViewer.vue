@@ -8,30 +8,32 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
     <h3 class="flex items-center gap-3 text-2xl font-medium dark:text-gray-100">
       {{ headline }}
 
-      <ToggleButton class="text-base" :with-label="true" :expanded="true" @toggled="expanded => (propertiesExpanded = expanded)" />
+      <ToggleButton class="text-base" :with-label="true" :expanded="true" :label="headline" :controls="propertiesId" @toggled="expanded => (propertiesExpanded = expanded)" />
     </h3>
 
-    <div v-if="propertiesExpanded" class="flex flex-col gap-5 bg-gray-100 dark:bg-gray-900 p-4 rounded-md" data-testid="property-viewer-container">
-      <div v-for="property of properties" :key="property.name" class="flex flex-col gap-3">
-        <div class="flex gap-3 items-center">
-          <span v-if="property.name?.length" class="text-red-600 dark:text-red-500 text-ellipsis text-nowrap overflow-hidden">{{ property.name }}</span>
-          <DataTypeBadge :datatype="property.datatype" @selected="emits('selectDatatype', property.datatype)">{{ property.datatype }}</DataTypeBadge>
-          <Badge v-if="property.range" type="secondary">Range::[{{ property.range }}]</Badge>
-          <Badge v-if="property.arraysize" type="secondary">Arraysize::[{{ property.arraysize.toString() }}]</Badge>
-          <slot :name="parentDotNotationFullPath + '.' + property.name"></slot>
+    <div :id="propertiesId">
+      <div v-if="propertiesExpanded" class="flex flex-col gap-5 bg-gray-100 dark:bg-gray-900 p-4 rounded-md" data-testid="property-viewer-container">
+        <div v-for="property of properties" :key="property.name" class="flex flex-col gap-3">
+          <div class="flex gap-3 items-center">
+            <span v-if="property.name?.length" class="text-red-600 dark:text-red-500 text-ellipsis text-nowrap overflow-hidden">{{ property.name }}</span>
+            <DataTypeBadge :datatype="property.datatype" @selected="emits('selectDatatype', property.datatype)">{{ property.datatype }}</DataTypeBadge>
+            <Badge v-if="property.range" type="secondary">Range::[{{ property.range }}]</Badge>
+            <Badge v-if="property.arraysize" type="secondary">Arraysize::[{{ property.arraysize.toString() }}]</Badge>
+            <slot :name="parentDotNotationFullPath + '.' + property.name"></slot>
+          </div>
+          <Text v-if="property.description?.length">{{ property.description }}</Text>
+          <SourceCodeViewer
+            v-if="Object.keys(getCustomProperties(property, knownArgumentOrErrorProperties)).length > 0"
+            :code="getCustomProperties(property, knownArgumentOrErrorProperties)"
+            :styling="{ bgColorLightTheme: 'bg-white!', bgColorDarkTheme: 'dark:bg-gray-800!' }"
+          />
         </div>
-        <Text v-if="property.description?.length">{{ property.description }}</Text>
-        <SourceCodeViewer
-          v-if="Object.keys(getCustomProperties(property, knownArgumentOrErrorProperties)).length > 0"
-          :code="getCustomProperties(property, knownArgumentOrErrorProperties)"
-          :styling="{ bgColorLightTheme: 'bg-white!', bgColorDarkTheme: 'dark:bg-gray-800!' }"
-        />
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, useId } from 'vue';
 import ToggleButton from '../../../shared/components/toggle-button/ToggleButton.vue';
 import { PropertyViewerProps } from './types';
 import Badge from '../../../shared/components/badge/Badge.vue';
@@ -44,6 +46,7 @@ import DataTypeBadge from '../../../shared/components/datatype-badge/DataTypeBad
 defineProps<PropertyViewerProps>();
 
 const propertiesExpanded = ref(true);
+const propertiesId = useId();
 
 type KnownArgumentOrErrorProperties = Record<keyof (Error | Argument), undefined>;
 

@@ -42,9 +42,12 @@ describe('ErrorNotification', () => {
     expect(errorMessage).toBeInTheDocument();
     expect(hiddenErrorDetails).not.toBeInTheDocument();
 
-    await user.click(screen.getByTestId('toggle-btn'));
+    const toggle = screen.getByRole('button', { name: 'Expand error details', expanded: false });
+    await user.click(toggle);
 
     const errorDetails = screen.getByTestId('error-notification-details');
     expect(errorDetails).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Collapse error details', expanded: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy validation error' })).toBeInTheDocument();
   });
 });

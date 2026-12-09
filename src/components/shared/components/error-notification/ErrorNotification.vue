@@ -8,19 +8,21 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
     <h4 class="col-start-2 col-end-3 text-lg font-medium leading-5 mt-1 text-gray-900 dark:text-gray-200 text-ellipsis text-nowrap overflow-hidden self-center">
       Error in {{ validationError.instancePath }}
     </h4>
-    <ToggleButton class="col-start-3 col-end-4 self-center" :expanded="false" @toggled="expandedState => (detailsExpanded = expandedState)" />
+    <ToggleButton class="col-start-3 col-end-4 self-center" :expanded="false" label="error details" :controls="detailsId" @toggled="expandedState => (detailsExpanded = expandedState)" />
 
     <div class="flex flex-col gap-3 w-full col-start-2 col-end-4">
       <Text v-if="validationError.message?.length">{{ validationError.message }}</Text>
 
-      <div v-if="detailsExpanded" data-testid="error-notification-details" class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-md py-2 pl-4 pr-12 relative">
-        <div class="absolute right-2 top-2">
-          <CopyButton size="m" :data="JSON.stringify(validationError)" clip-board-action-type="validationError" />
-        </div>
+      <div :id="detailsId">
+        <div v-if="detailsExpanded" data-testid="error-notification-details" class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-md py-2 pl-4 pr-12 relative">
+          <div class="absolute right-2 top-2">
+            <CopyButton size="m" :data="JSON.stringify(validationError)" clip-board-action-type="validationError" />
+          </div>
 
-        <!-- We need to overwrite the styling of highlight.js like background because here again because it can't
-        inherit it from parent div because of lower specificity -->
-        <pre><code ref="code" class="text-wrap break-all text-sm bg-white! dark:bg-gray-800!">{{ JSON.stringify(validationError) }}</code></pre>
+          <!-- We need to overwrite the styling of highlight.js like background because here again because it can't
+          inherit it from parent div because of lower specificity -->
+          <pre><code ref="code" class="text-wrap break-all text-sm bg-white! dark:bg-gray-800!">{{ JSON.stringify(validationError) }}</code></pre>
+        </div>
       </div>
     </div>
   </div>
@@ -28,7 +30,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 <script setup lang="ts">
 import { ExclamationCircleIcon } from '@heroicons/vue/20/solid';
 import { ErrorNotificationProps } from './types';
-import { ref, useTemplateRef, watch } from 'vue';
+import { ref, useId, useTemplateRef, watch } from 'vue';
 import Text from '../text/Text.vue';
 import CopyButton from '../copy-button/CopyButton.vue';
 import ToggleButton from '../toggle-button/ToggleButton.vue';
@@ -39,6 +41,7 @@ hljs.registerLanguage('json', json);
 defineProps<ErrorNotificationProps>();
 
 const detailsExpanded = ref(false);
+const detailsId = useId();
 
 const codeBlock = useTemplateRef<HTMLElement>('code');
 

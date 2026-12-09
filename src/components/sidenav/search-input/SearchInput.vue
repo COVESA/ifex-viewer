@@ -58,7 +58,10 @@ const modifierNames = ['meta', 'cmd', 'command', 'control', 'ctrl', 'alt', 'opti
 
 watchDebounced(searchValue, () => emits('queryUpdated', searchValue.value), { debounce: 350, maxWait: 500 });
 
-const resetSearchValue = () => (searchValue.value = '');
+const resetSearchValue = () => {
+  searchValue.value = '';
+  input.value?.focus();
+};
 
 const shortcut = computed(() => {
   const platform = getPlatform();

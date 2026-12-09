@@ -10,6 +10,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
           <img src="../../assets/logo.svg" type="image/svg+xml" class="h-10" alt="IFEX Logo" />
         </h1>
         <button
+          type="button"
           class="cursor-pointer text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-200 transition-colors"
           data-testid="btn-change-sidenav-position"
           title="Change the position of the side-navigation"
@@ -21,12 +22,21 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       </div>
       <div
         :id="SCROLL_CONTAINER_ID"
+        role="region"
+        aria-label="Specification navigation"
         :style="{ width: sidenavSize + 'px' }"
         class="flex flex-col gap-2 h-full border-t border-t-gray-300 px-4 pt-3 pb-7 overflow-auto self-stretch relative scrollbar-gutter"
       >
         <!-- top-auto class required so that the div stays sticky only on the x-axis -->
         <div class="flex flex-col gap-3 sticky left-0 top-auto bg-gray-100 dark:bg-gray-900">
-          <Tabs v-if="showTabs" :tabs="[ViewTabs.MERGE_VIEW, ViewTabs.LAYERED_VIEW]" data-testid="view-tabs" @tab-changed="onTabChange" />
+          <Tabs
+            v-if="showTabs"
+            :tabs="[ViewTabs.MERGE_VIEW, ViewTabs.LAYERED_VIEW]"
+            :id-prefix="tabsId"
+            :panel-id="`${tabsId}-panel`"
+            data-testid="view-tabs"
+            @tab-changed="onTabChange"
+          />
 
           <SearchInput :search-shortcut="searchShortcut" @query-updated="value => (searchValue = value)" />
 
@@ -34,48 +44,39 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
             <Text class="text-md tracking-wide">Specification</Text>
 
             <Button
-              v-if="allNodesExpanded"
               class="text-base flex items-center gap-1"
               variant="secondary"
               size="s"
-              title="Collapse all nodes"
-              data-testid="sidenav-collapse-btn"
-              @clicked="collapseAllNodes"
+              :title="allNodesExpanded ? 'Collapse all nodes' : 'Expand all nodes'"
+              :data-testid="allNodesExpanded ? 'sidenav-collapse-btn' : 'sidenav-expand-btn'"
+              @clicked="allNodesExpanded ? collapseAllNodes() : expandAllNodes()"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-5 stroke-gray-900 dark:stroke-gray-100">
+              <svg v-if="allNodesExpanded" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-5 stroke-gray-900 dark:stroke-gray-100" aria-hidden="true">
                 <g id="Frame">
                   <path id="Vector" d="M15.75 5L12 8.75L8.25 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                   <path id="Vector_2" d="M15.75 18.5L12 14.75L8.25 18.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </g>
               </svg>
-              Collapse
-            </Button>
-            <Button
-              v-else
-              class="text-base flex items-center gap-1"
-              variant="secondary"
-              size="s"
-              title="Expand all nodes"
-              data-testid="sidenav-expand-btn"
-              @clicked="expandAllNodes"
-            >
-              <ChevronUpDownIcon class="size-5 dark:text-gray-100" />Expand
+              <ChevronUpDownIcon v-else class="size-5 dark:text-gray-100" />
+              {{ allNodesExpanded ? 'Collapse' : 'Expand' }}
             </Button>
           </div>
         </div>
 
-        <SearchResults
-          v-if="searchValue.length"
-          :search-results="searchResults"
-          :search-query="searchValue"
-          @search-result-selected="searchResult => onNodeSelected(searchResult.id)"
-        />
+        <div :id="showTabs ? `${tabsId}-panel` : undefined" :role="showTabs ? 'tabpanel' : undefined" :aria-labelledby="showTabs ? `${tabsId}-tab-${activeTabIndex}` : undefined">
+          <SearchResults
+            v-if="searchValue.length"
+            :search-results="searchResults"
+            :search-query="searchValue"
+            @search-result-selected="searchResult => onNodeSelected(searchResult.id)"
+          />
 
-        <template v-else>
-          <template v-for="node of treeNodes" :key="node.id">
-            <SidenavItem :node="node" @toggle-children="onToggleChildren" @selected="onNodeSelected" />
-          </template>
-        </template>
+          <div v-else role="list" aria-label="Specification">
+            <template v-for="node of treeNodes" :key="node.id">
+              <SidenavItem :node="node" @toggle-children="onToggleChildren" @selected="onNodeSelected" />
+            </template>
+          </div>
+        </div>
       </div>
     </div>
     <div
@@ -88,7 +89,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 
 <script setup lang="ts">
 import { ChevronUpDownIcon } from '@heroicons/vue/24/outline';
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import Button from '../shared/components/button/Button.vue';
 import { useTree } from './composables/use-tree';
 import SidenavItem from './sidenav-item/SidenavItem.vue';
@@ -109,6 +110,8 @@ const emits = defineEmits<{ (e: 'nodeSelected', nodeId: string): void; (e: 'view
 const SCROLL_CONTAINER_ID = 'scroll-container';
 
 const searchValue = ref('');
+const tabsId = useId();
+const activeTabIndex = ref(0);
 
 const treeModelRef = computed(() => treeModel);
 
@@ -134,6 +137,7 @@ const startResizing = () => {
 };
 
 const onTabChange = (tabName: string) => {
+  activeTabIndex.value = [ViewTabs.MERGE_VIEW, ViewTabs.LAYERED_VIEW].indexOf(tabName as ViewTabs);
   emits('viewTabChanged', tabName as ViewTabs);
   // When switching tabs we want to collapse all nodes
   // Otherwise the collapse button could possibly be in

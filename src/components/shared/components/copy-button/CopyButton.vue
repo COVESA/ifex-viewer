@@ -3,8 +3,7 @@ SPDX-License-Identifier: Apache-2.0
 SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 -->
 <template>
-  <!--  TODO: accessibility -> label for button etc. -->
-  <Button :size="size" @clicked="copy(data)">
+  <Button :size="size" :aria-label="copyLabel" @clicked="copy(data)">
     <div v-if="copied" data-testid="copy-successful-btn">
       <ClipboardDocumentCheckIcon :class="iconSize" />
     </div>
@@ -24,6 +23,12 @@ import { CopyButtonProps } from './types';
 const { size = 'm', data, clipBoardActionType = 'dotNotation' } = defineProps<CopyButtonProps>();
 
 const { copy, copied } = useClipboard();
+const copyLabel = computed(() => ({
+  dotNotation: 'Copy path',
+  validationError: 'Copy validation error',
+  sourcecode: 'Copy source code',
+  nodeYamlContent: 'Copy YAML',
+})[clipBoardActionType]);
 
 const iconSize = computed(() => {
   const sizeClasses = {

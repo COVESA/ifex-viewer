@@ -46,6 +46,7 @@ describe('SearchInput', () => {
     vi.advanceTimersByTime(350);
 
     await user.click(screen.getByRole('button', { name: 'Reset search' }));
+    expect(screen.getByRole('searchbox')).toHaveFocus();
 
     vi.advanceTimersByTime(350);
 

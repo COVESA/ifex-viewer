@@ -9,6 +9,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
     class="h-full flex min-h-full border border-gray-300 dark:border-gray-200 rounded-md overflow-hidden"
   >
     <template v-if="activeView?.length">
+      <span class="sr-only" role="status" aria-atomic="true">{{ selectionAnnouncement }}</span>
       <Sidenav
         :selected-node-id="selectedNode?.id ?? ''"
         :tree-model="activeView"
@@ -23,8 +24,8 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       <div class="flex justify-center w-full pt-6 px-8 bg-white dark:bg-gray-800 overflow-auto scrollbar-gutter">
         <div class="w-full max-w-5xl flex flex-col gap-2">
           <Breadcrumbs :breadcrumbs="breadcrumbs" @breadcrumb-selected="onBreadcrumbSelected" />
-          <div data-testid="detail-page-container">
-            <component :is="detailPage.component" v-if="selectedNode && detailPage" :key="detailPage.key" v-bind="detailPage.props" @select-datatype-node="onNodeSelected">
+          <div ref="detailPageContainer" data-testid="detail-page-container">
+            <component :is="detailPage.component" v-if="selectedNode && detailPage" :key="detailPage.key" v-bind="detailPage.props" @select-datatype-node="onDetailNodeSelected">
               <template #[getHeadlineSlotName(detailPage.props.dotNotationFullPath)]>
                 <slot :name="getHeadlineSlotName(getPublicSlotName(detailPage.props.dotNotationFullPath))"></slot>
               </template>
@@ -52,7 +53,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 </template>
 
 <script setup lang="ts">
-import { computed, provide, ref, watch } from 'vue';
+import { computed, nextTick, provide, ref, watch } from 'vue';
 import { Breadcrumb, BreadcrumbsIconType } from './components/breadcrumbs/types';
 import Sidenav from './components/sidenav/Sidenav.vue';
 import { ClipboardCopiedEvent, CopiedSuccessfulEventKey, IfexViewerProps, NodeSelectedEvent, SidenavPosition } from './types';
@@ -75,6 +76,15 @@ const {
 const viewerModelStore = useViewerModelStore();
 const { viewerModel, activeView, viewerModelWithoutApi } = storeToRefs(viewerModelStore);
 const { changeSelection, detailPage, selectCoreLayer, selectedNode } = useDetailPageSelection(activeView, viewerModelWithoutApi);
+const selectionAnnouncement = ref('');
+const detailPageContainer = ref<HTMLDivElement | null>(null);
+
+watch(selectedNode, (node, previousNode) => {
+  if (node && previousNode && node.id !== previousNode.id) {
+    const path = getFullPathToNode(node.id, activeView.value)?.map(({ node: item }) => item.name).filter(Boolean).join(' / ');
+    selectionAnnouncement.value = `Showing ${path || 'API'}`;
+  }
+});
 
 // Keep track of the previously active node in order to restore the selection when the viewerModel changes (e.g. new specifications are loaded)
 const previouslyActiveNode = ref<string | null>(null);
@@ -153,7 +163,20 @@ const breadcrumbs = computed<Breadcrumb[]>(() => {
   }));
 });
 
-const onBreadcrumbSelected = (nodeId: string) => changeSelection(nodeId);
+const focusDetailHeading = async () => {
+  await nextTick();
+  detailPageContainer.value?.querySelector<HTMLHeadingElement>('h2')?.focus();
+};
+
+const onDetailNodeSelected = (nodeId: string) => {
+  onNodeSelected(nodeId);
+  void focusDetailHeading();
+};
+
+const onBreadcrumbSelected = (nodeId: string) => {
+  changeSelection(nodeId);
+  void focusDetailHeading();
+};
 
 const onClipboardCopied = (payload: ClipboardCopiedEvent) => emits('clipboardcopiedsuccessful', payload);
 

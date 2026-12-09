@@ -3,20 +3,20 @@ SPDX-License-Identifier: Apache-2.0
 SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 -->
 <template>
-  <div :class="classes" :data-testid="`badge-${type}`">
+  <component :is="as" :type="as === 'button' ? 'button' : undefined" :class="classes" :data-testid="`badge-${type}`">
     <template v-if="requiresSlot">
-      <div class="text-ellipsis text-nowrap overflow-hidden">
+      <span class="block text-ellipsis text-nowrap overflow-hidden">
         <slot></slot>
-      </div>
+      </span>
     </template>
     <span v-else class="text-ellipsis text-nowrap overflow-hidden">{{ label }}</span>
-  </div>
+  </component>
 </template>
 <script setup lang="ts">
 import { computed } from 'vue';
 import { BadgeType, BadgeSize, BadgeProps } from './types';
 
-const props = withDefaults(defineProps<BadgeProps>(), { size: 'm', type: 'primary' });
+const props = withDefaults(defineProps<BadgeProps>(), { size: 'm', type: 'primary', as: 'div' });
 
 const stylesMap: {
   base: string;
