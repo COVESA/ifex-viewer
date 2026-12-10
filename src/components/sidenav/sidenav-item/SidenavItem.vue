@@ -3,7 +3,7 @@ SPDX-License-Identifier: Apache-2.0
 SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 -->
 <template>
-  <div :id="'sidenav-item-' + node.id" :data-testid="'sidenav-item-' + node.id" class="flex flex-col min-w-full w-max self-stretch">
+  <div :id="'sidenav-item-' + node.id" role="listitem" :data-testid="'sidenav-item-' + node.id" class="flex flex-col min-w-full w-max self-stretch">
     <div
       :class="{
         [`${styles.nodeType.base}`]: node?.type !== 'wrapper',
@@ -12,7 +12,15 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       }"
       :style="{ 'padding-left': nodePadding }"
     >
-      <button v-if="node.children?.length" data-testid="sidenav-item-toggle" @click="emits('toggleChildren', { id: node.id, expanded: !node.expanded })">
+      <button
+        v-if="node.children?.length"
+        type="button"
+        data-testid="sidenav-item-toggle"
+        :aria-label="`${node.expanded ? 'Collapse' : 'Expand'} ${node.label}`"
+        :aria-expanded="node.expanded"
+        :aria-controls="`sidenav-children-${node.id}`"
+        @click="emits('toggleChildren', { id: node.id, expanded: !node.expanded })"
+      >
         <ChevronRightIcon :class="chevronClasses" />
       </button>
       <div v-if="node.type === 'interface'" data-testid="sidenav-item-interface-icon"><CpuChipIcon class="size-6 dark:text-gray-100" /></div>
@@ -24,6 +32,8 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       </div>
       <button
         data-testid="sidenav-item-node"
+        type="button"
+        :aria-current="node.selected ? 'true' : undefined"
         :class="{
           [`${styles.node?.base} ${styles.node?.default}`]: node.type !== 'wrapper' && !node.selected,
           [`${styles.node?.base} ${styles.node?.selected}`]: node.selected,
@@ -40,9 +50,11 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       </template>
     </div>
 
-    <template v-if="node.children?.length && node.expanded">
-      <SidenavItem v-for="child of node.children" :key="child.id" :node="child" @toggle-children="evt => emits('toggleChildren', evt)" @selected="evt => emits('selected', evt)" />
-    </template>
+    <div v-if="node.children?.length" :id="`sidenav-children-${node.id}`" :role="node.expanded ? 'list' : undefined" :aria-label="node.expanded ? node.label : undefined">
+      <template v-if="node.expanded">
+        <SidenavItem v-for="child of node.children" :key="child.id" :node="child" @toggle-children="evt => emits('toggleChildren', evt)" @selected="evt => emits('selected', evt)" />
+      </template>
+    </div>
   </div>
 </template>
 

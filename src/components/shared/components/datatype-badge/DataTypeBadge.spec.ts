@@ -84,4 +84,13 @@ describe('DataTypeBadge', () => {
 
     expect(emitted('selected')).toBeTruthy();
   });
+
+  it('should allow navigating to a complex datatype with the keyboard', async () => {
+    const { user, emitted } = renderComponent({ datatype: 'MyStruct' });
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'MyStruct' })).toHaveFocus();
+    await user.keyboard(' ');
+    expect(emitted('selected')).toHaveLength(1);
+  });
 });

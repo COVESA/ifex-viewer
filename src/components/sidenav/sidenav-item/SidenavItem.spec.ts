@@ -101,6 +101,23 @@ describe('SidenavItem', () => {
     expect(toggle).toBeInTheDocument();
   });
 
+  it('should expose the node selection and expansion state', () => {
+    renderComponent({
+      node: {
+        expanded: true,
+        selected: true,
+        id: 'parent',
+        label: 'Imperial Navy',
+        level: 0,
+        type: 'namespace',
+        children: [{ id: 'child', label: 'Method', level: 1, type: 'method', expanded: false }],
+      },
+    });
+
+    expect(screen.getByRole('button', { name: 'Collapse Imperial Navy', expanded: true })).toHaveAttribute('aria-controls', 'sidenav-children-parent');
+    expect(screen.getByRole('button', { name: 'Imperial Navy', current: true })).toBeInTheDocument();
+  });
+
   it('should render no toggle when item has no children', () => {
     const props: SidenavItemProps = { node: { expanded: true, id: '1234', label: 'Imperial Navy', level: 1, type: 'interface', children: [] } };
     renderComponent({

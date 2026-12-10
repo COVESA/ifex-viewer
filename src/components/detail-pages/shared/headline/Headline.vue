@@ -5,7 +5,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 <template>
   <div class="flex flex-col gap-3" data-testid="headline">
     <div class="flex gap-3 items-center">
-      <h2 class="font-medium text-3xl dark:text-gray-100 text-ellipsis overflow-hidden" data-testid="headline-title" :title="headline">{{ headline }}</h2>
+      <h2 tabindex="-1" class="font-medium text-3xl dark:text-gray-100 text-ellipsis overflow-hidden" data-testid="headline-title" :title="headline">{{ headline }}</h2>
       <Badge v-if="pageType" :type="pageType" />
       <slot></slot>
       <PageActionsButton :raw-data="nodeRawData" @toggle-yaml-view="emits('toggle-yaml-view')" />

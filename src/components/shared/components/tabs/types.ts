@@ -5,4 +5,6 @@
 
 export interface TabsProps {
   tabs: string[];
+  idPrefix?: string;
+  panelId?: string;
 }

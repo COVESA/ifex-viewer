@@ -6,4 +6,6 @@
 export interface ToggleButtonProps {
   expanded?: boolean;
   withLabel?: boolean;
+  label?: string;
+  controls?: string;
 }

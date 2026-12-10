@@ -313,6 +313,19 @@ describe('Sidenav', () => {
     expect(methodLabel).toBeInTheDocument();
   });
 
+  it('should keep focus on the expand and collapse all control', async () => {
+    const { user } = renderComponent({
+      sidenavPosition: 'left',
+      selectedNodeId: '1',
+      treeModel: [{ id: '1', node: namespaceMock, type: 'namespace', children: [{ id: '2', node: methodMock, type: 'method' }] }],
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Collapse' }));
+    expect(screen.getByRole('button', { name: 'Expand' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Collapse' })).toHaveFocus();
+  });
+
   it('should start resizing on mousemove over resizer', async () => {
     const nodeIdToSelect = '1';
     const props: SidenavProps = {

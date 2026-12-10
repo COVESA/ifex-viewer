@@ -35,6 +35,8 @@ describe('Breadcumbs', () => {
 
     const breadcrumbEl = screen.getByTestId(`breadcrumb-${breadcrumbs[1].nodeId}`);
 
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
+    expect(breadcrumbEl).toHaveAttribute('aria-current', 'page');
     await user.click(breadcrumbEl);
 
     expect(emitted('breadcrumbSelected')).toBeFalsy();

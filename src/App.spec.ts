@@ -126,6 +126,30 @@ describe('App', () => {
     await user.click(breadcrumbToSelect);
 
     expect(within(getDetailPageContainer()).getByText('ImperialNavy')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'ImperialNavy' })).toHaveFocus();
+    expect(screen.getByRole('status')).toHaveTextContent(/Showing .*ImperialNavy/);
+  });
+
+  it('should restore focus to view options after changing the detail view', async () => {
+    const { user } = renderComponent({ specifications: [specificationItemMock], layout: { sidenavPosition: 'left' } });
+    const options = screen.getByRole('button', { name: 'View options', expanded: false });
+
+    await user.click(options);
+    await user.click(screen.getByRole('button', { name: 'View as YAML' }));
+    expect(options).toHaveFocus();
+    expect(options).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('node-yaml-view')).toBeInTheDocument();
+  });
+
+  it('should focus the detail heading when following a datatype reference', async () => {
+    const { user } = renderComponent({
+      specifications: [{ ...specificationItemMock, content: specificationMockWithComplexDatatypes }],
+      layout: { sidenavPosition: 'left' },
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Ships' }));
+    await user.click(within(screen.getByTestId('detail-page-container')).getByRole('button', { name: 'Battleship' }));
+    expect(screen.getByRole('heading', { name: 'Battleship' })).toHaveFocus();
   });
 
   it('should select event detail page correctly', async () => {

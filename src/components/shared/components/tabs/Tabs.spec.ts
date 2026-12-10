@@ -27,4 +27,19 @@ describe('Tabs', () => {
 
     expect(emitted('tabChanged')).toEqual([[inactiveTab]]);
   });
+
+  it('should move focus and selection with arrow keys and wrap around', async () => {
+    const { user, emitted } = renderComponent({ tabs: ['First', 'Second'] });
+    const first = screen.getByRole('tab', { name: 'First', selected: true });
+
+    await user.tab();
+    expect(first).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    const second = screen.getByRole('tab', { name: 'Second', selected: true });
+    expect(second).toHaveFocus();
+    expect(first).toHaveAttribute('tabindex', '-1');
+    await user.keyboard('{ArrowRight}');
+    expect(first).toHaveFocus();
+    expect(emitted('tabChanged')).toEqual([['Second'], ['First']]);
+  });
 });

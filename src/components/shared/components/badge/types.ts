@@ -8,6 +8,7 @@ import { NodeType } from '../../../../types/node';
 export interface BadgeProps {
   type?: BadgeType;
   size?: BadgeSize;
+  as?: 'div' | 'button' | 'span';
 }
 
 export type BadgeType = Exclude<'primary' | 'secondary' | 'primitiveType' | 'complexType' | NodeType, 'wrapper' | 'api'>;

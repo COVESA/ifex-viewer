@@ -73,4 +73,14 @@ describe('SearchResults', () => {
 
     expect(emitted().searchResultSelected).toEqual([[searchResults[1]]]);
   });
+
+  it('should allow selecting a search result with the keyboard', async () => {
+    const result: SearchResult = { id: '1', title: 'Starship', description: 'A ship', type: 'struct' };
+    const { user, emitted } = renderComponent({ searchResults: [result], searchQuery: 'Star' });
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: /Starship/ })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(emitted('searchResultSelected')).toEqual([[result]]);
+  });
 });
