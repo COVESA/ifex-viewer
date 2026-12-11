@@ -103,7 +103,7 @@
     "eslint": "9.39.5",
     "eslint-config-prettier": "9.1.2",
     "eslint-plugin-react-hooks": "5.2.0",
-    "eslint-plugin-react-refresh": "0.4.26",
+    "eslint-plugin-react-refresh": "0.5.8",
     "eslint-plugin-storybook": "10.6.10",
     "eslint-plugin-testing-library": "7.16.3",
     "eslint-plugin-vue": "9.33.0",
@@ -125,7 +125,7 @@
     "vue-eslint-parser": "10.5.1",
     "vue-tsc": "3.4.1",
     "wait-on": "9.5.1",
-    "zone.js": "0.15.1"
+    "zone.js": "0.16.3"
   },
   "engines": {
     "node": ">= 20.0.0"
