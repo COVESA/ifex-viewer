@@ -5,7 +5,7 @@
 
 import { render, screen, within } from '@testing-library/vue';
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import App from './App.vue';
 import { getTestOptions } from './tests/base-test-options';
@@ -1044,36 +1044,60 @@ namespaces:
         vi.fn().mockImplementation((query: string) => ({ matches, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
       );
 
-    it('should render in light mode by default', () => {
+    const expectColorMode = (mode: 'light' | 'dark') => {
+      const container = screen.getByTestId('ifex-viewer-container');
+      expect(container).toHaveAttribute('data-color-mode', mode);
+      if (mode === 'dark') {
+        expect(container).toHaveClass('dark');
+      } else {
+        expect(container).not.toHaveClass('dark');
+      }
+    };
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('should render in light mode by default even when the system prefers dark', () => {
+      mockPrefersDark(true);
+
       renderComponent(props);
 
-      expect(screen.getByTestId('ifex-viewer-container')).not.toHaveClass('dark');
+      expectColorMode('light');
+    });
+
+    it('should render in light mode when color mode is light even when the system prefers dark', () => {
+      mockPrefersDark(true);
+
+      renderComponent({ ...props, colorMode: 'light' });
+
+      expectColorMode('light');
     });
 
     it('should render in dark mode when color mode is dark', () => {
       renderComponent({ ...props, colorMode: 'dark' });
 
-      expect(screen.getByTestId('ifex-viewer-container')).toHaveClass('dark');
+      expectColorMode('dark');
     });
 
-    it.each([
-      { prefersDark: true, expectedDark: true },
-      { prefersDark: false, expectedDark: false },
-    ])('should follow the system preference (prefers dark: $prefersDark) when color mode is auto', ({ prefersDark, expectedDark }) => {
+    it.each<{ prefersDark: boolean; expected: 'light' | 'dark' }>([
+      { prefersDark: true, expected: 'dark' },
+      { prefersDark: false, expected: 'light' },
+    ])('should render $expected mode when color mode is auto and the system prefers dark: $prefersDark', ({ prefersDark, expected }) => {
       mockPrefersDark(prefersDark);
 
       renderComponent({ ...props, colorMode: 'auto' });
 
-      expect(screen.getByTestId('ifex-viewer-container').classList.contains('dark')).toBe(expectedDark);
-      vi.unstubAllGlobals();
+      expectColorMode(expected);
     });
 
     it('should switch color mode when the prop changes', async () => {
       const { rerender } = renderComponent({ ...props, colorMode: 'light' });
+      expectColorMode('light');
 
       await rerender({ ...props, colorMode: 'dark' });
 
-      expect(screen.getByTestId('ifex-viewer-container')).toHaveClass('dark');
+      expectColorMode('dark');
     });
 
     it('should show the default IFEX logo when no logo slot is provided', () => {

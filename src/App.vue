@@ -5,6 +5,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 <template>
   <div
     data-testid="ifex-viewer-container"
+    :data-color-mode="isDarkMode ? 'dark' : 'light'"
     :class="[currentSidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse', { dark: isDarkMode }]"
     class="h-full flex min-h-full border border-outline dark:border-outline-dark rounded-viewer overflow-hidden"
   >
