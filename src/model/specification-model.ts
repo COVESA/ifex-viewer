@@ -6,9 +6,8 @@
 import { IFEXCoreIDL } from '../types/ifex-core';
 import { v4 as uuid } from 'uuid';
 import { createTreeModel } from '../utils/tree/tree';
-import Ajv2020 from 'ajv/dist/2020';
+import validate from 'virtual:ifex-validator';
 import { ErrorObject } from 'ajv';
-import IFEXJsonSchema from '../types/ifex-core-schema.json';
 import { IFEXTreeModelNode } from '../types/node';
 import { IfexSpecificationItem, ParsedIfexSpecificationItem } from '../types.ts';
 import { parseSpecifications } from '../utils/specification-parser/specification-parser.ts';
@@ -21,12 +20,9 @@ export interface ViewerModel {
 
 // TODO: don't use ErrorObject of ajv directly, create a custom error object
 const validateSpecification = (specification: IFEXCoreIDL) => {
-  const ajv = new Ajv2020({
-    allErrors: true, // We want to collect all errors so we can visualize them in the detail page, etc.
-  });
-  ajv.validate(IFEXJsonSchema, specification);
+  validate(specification);
 
-  return ajv.errors || [];
+  return validate.errors || [];
 };
 
 const createCoreLayerTreeModelNode = (coreLayer: ParsedIfexSpecificationItem): IFEXTreeModelNode => {
