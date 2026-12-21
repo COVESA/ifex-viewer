@@ -3419,3 +3419,84 @@ exports[`specification-model > should create viewer model for one file with vali
   },
 }
 `;
+
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'array items of the wrong type' 1`] = `
+[
+  {
+    "instancePath": "/namespaces/0/events/0/input/0",
+    "keyword": "type",
+    "message": "must be object",
+    "params": {
+      "type": "object",
+    },
+    "schemaPath": "#/definitions/Argument/type",
+  },
+]
+`;
+
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'missing required properties' 1`] = `
+[
+  {
+    "instancePath": "/namespaces/0/methods/0",
+    "keyword": "required",
+    "message": "must have required property 'name'",
+    "params": {
+      "missingProperty": "name",
+    },
+    "schemaPath": "#/required",
+  },
+  {
+    "instancePath": "/namespaces/0/methods/0/input/0",
+    "keyword": "required",
+    "message": "must have required property 'datatype'",
+    "params": {
+      "missingProperty": "datatype",
+    },
+    "schemaPath": "#/definitions/Argument/required",
+  },
+]
+`;
+
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'value matching none of the allowed ty…' 1`] = `
+[
+  {
+    "instancePath": "/namespaces/0/enumerations/0/options/0/value",
+    "keyword": "type",
+    "message": "must be integer",
+    "params": {
+      "type": "integer",
+    },
+    "schemaPath": "#/definitions/Option/properties/value/anyOf/0/type",
+  },
+  {
+    "instancePath": "/namespaces/0/enumerations/0/options/0/value",
+    "keyword": "type",
+    "message": "must be string",
+    "params": {
+      "type": "string",
+    },
+    "schemaPath": "#/definitions/Option/properties/value/anyOf/1/type",
+  },
+  {
+    "instancePath": "/namespaces/0/enumerations/0/options/0/value",
+    "keyword": "anyOf",
+    "message": "must match a schema in anyOf",
+    "params": {},
+    "schemaPath": "#/definitions/Option/properties/value/anyOf",
+  },
+]
+`;
+
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'wrong type' 1`] = `
+[
+  {
+    "instancePath": "/namespaces/0/methods/0/description",
+    "keyword": "type",
+    "message": "must be string",
+    "params": {
+      "type": "string",
+    },
+    "schemaPath": "#/properties/description/type",
+  },
+]
+`;

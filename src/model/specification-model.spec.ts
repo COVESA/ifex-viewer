@@ -14,6 +14,8 @@ import {
 import { afterEach, beforeEach, describe, expect, it, MockInstance, vi } from 'vitest';
 import * as uuid from 'uuid';
 import { IfexSpecificationItem } from '../types.ts';
+import { IFEXTreeModelNode } from '../types/node.ts';
+import { ErrorObject } from 'ajv';
 
 vi.mock('uuid');
 
@@ -38,6 +40,58 @@ describe('specification-model', () => {
     const result = getViewerModel([{ filename: 'filename.yml', content: simpleSpecificationMockWithValidationErrors }]);
 
     expect(result).toMatchSnapshot();
+  });
+
+  describe('when the specification violates the IFEX schema', () => {
+    const collectValidationErrors = (node: IFEXTreeModelNode): ErrorObject[] => [
+      ...(node.validationErrors ?? []),
+      ...(node.children ?? []).flatMap(collectValidationErrors),
+    ];
+
+    it.each<{ violation: string; namespace: string }>([
+      {
+        violation: 'wrong type',
+        namespace: `
+  - name: "GalacticEmpire"
+    methods:
+      - name: "deployTIEFighters"
+        description: 42`,
+      },
+      {
+        violation: 'missing required properties',
+        namespace: `
+  - name: "GalacticEmpire"
+    methods:
+      - description: "Method without a name"
+        input:
+          - name: "sector"`,
+      },
+      {
+        violation: 'value matching none of the allowed types',
+        namespace: `
+  - name: "GalacticEmpire"
+    enumerations:
+      - name: "Rank"
+        datatype: "uint8"
+        options:
+          - name: "Admiral"
+            value: [1, 2]`,
+      },
+      {
+        violation: 'array items of the wrong type',
+        namespace: `
+  - name: "GalacticEmpire"
+    events:
+      - name: "DeathStarDestroyed"
+        input: ["deathStarId"]`,
+      },
+    ])('should report validation errors for $violation', ({ namespace }) => {
+      uuidSpy.mockReturnValue('uuid');
+
+      const result = getViewerModel([{ filename: 'filename.yml', content: `name: "TinyGalacticEmpireAPI"\nnamespaces:${namespace}` }]);
+
+      expect(collectValidationErrors(result.layeredView[0])).toMatchSnapshot();
+    });
   });
 
   it('should create viewer model for multiple specifications', () => {
