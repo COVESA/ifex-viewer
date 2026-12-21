@@ -18,6 +18,8 @@ import ErrorMarkerWithMessage from './ErrorMarkerWithMessage';
 import { useEditorSync } from './composables/use-editor-sync';
 import { useEditorResizing } from './composables/use-editor-resizing.js';
 import { useStorage, useFileDialog } from '@vueuse/core';
+import CustomizationPanel from './CustomizationPanel.vue';
+import { createDefaultCustomization, CustomizationState, getChangedCustomProperties } from './customization-options';
 
 const codemirrorInstance = useTemplateRef<HTMLElement>('editor');
 const viewerRef = useTemplateRef<HTMLElement>('viewer');
@@ -109,14 +111,15 @@ const SCROLL_CONTAINER_ID = 'scroll-container';
 
 const { editorSize, ifexViewerSize, startResizing } = useEditorResizing(codemirrorInstance);
 
-// Customization controls. 'docs' follows the theme of the documentation page.
-const colorModeOption = ref<'docs' | 'light' | 'dark' | 'auto'>('docs');
-const viewerColorMode = computed(() => (colorModeOption.value === 'docs' ? (isDark.value ? 'dark' : 'light') : colorModeOption.value));
-const DEFAULT_PRIMARY_COLOR = '#28819d';
-const primaryColor = ref(DEFAULT_PRIMARY_COLOR);
+// Customization options. Color mode 'docs' follows the theme of the documentation page.
+const customization = ref<CustomizationState>(createDefaultCustomization());
+const viewerColorMode = computed(() => {
+  const { colorMode } = customization.value;
+  return colorMode === 'docs' ? (isDark.value ? 'dark' : 'light') : colorMode;
+});
 const viewerStyle = computed(() => ({
   width: ifexViewerSize.value + 'px',
-  ...(primaryColor.value !== DEFAULT_PRIMARY_COLOR && { '--ifex-color-primary': primaryColor.value }),
+  ...getChangedCustomProperties(customization.value),
 }));
 
 const calculateSizes = () => {
@@ -281,33 +284,25 @@ watch(files, async newFiles => {
         Sync cursor position with viewer
       </label>
       <div class="separator"></div>
-      <label class="control">
-        Color mode
-        <select v-model="colorModeOption" name="color-mode">
-          <option value="docs">Same as docs</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-          <option value="auto">Auto (system)</option>
-        </select>
-      </label>
-      <label class="control" title="Sets the --ifex-color-primary CSS custom property.">
-        Primary color
-        <input v-model="primaryColor" type="color" name="primary-color" />
-      </label>
+      <CustomizationPanel v-model="customization" />
     </div>
     <div class="playground-container">
       <div :id="SCROLL_CONTAINER_ID" ref="editor" class="editor" :style="{ width: editorSize + 'px' }"></div>
       <div class="resizer" data-testid="resizer" @mousedown="startResizing"></div>
       <div v-if="mounted" class="ifex-viewer-playground-container" :style="{ width: ifexViewerSize + 'px' }">
-        <!-- eslint-disable-next-line vue/html-self-closing -->
         <ifex-viewer
           ref="viewer"
           :style="viewerStyle"
           :specifications="ifexSpecificationItems"
           :layout="{ sidenavPosition: 'right' }"
           :color-mode="viewerColorMode"
+          :hide-logo="customization.hideLogo"
           class="ifex-viewer-playground"
-        ></ifex-viewer>
+        >
+          <!-- Native web component slot, not a Vue slot -->
+          <!-- eslint-disable-next-line vue/no-deprecated-slot-attribute -->
+          <span v-if="customization.logoText.trim()" slot="logo" class="playground-logo">{{ customization.logoText }}</span>
+        </ifex-viewer>
       </div>
     </div>
   </div>
@@ -363,16 +358,11 @@ watch(files, async newFiles => {
   gap: 1rem;
 }
 
-.control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.control select {
-  border: 1px solid var(--vp-input-border-color);
-  border-radius: 0.375rem;
-  padding: 0.25rem 0.5rem;
+.playground-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  /* Slotted content is styled by the host page; the primary color stays readable in both color modes */
+  color: var(--ifex-color-primary, #28819d);
 }
 
 .separator {
