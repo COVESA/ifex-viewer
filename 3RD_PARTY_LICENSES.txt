@@ -1,85 +1,86 @@
-Copyright 2025
+Copyright 2026
 
-[IFEX Viewer : 1.4.0]
+[IFEX Viewer : 1.5.0]
 
-Phase: DEVELOPMENT
-Distribution: EXTERNAL
+Phase: RELEASED
+Distribution: OPENSOURCE
+Release date: 12/20/26
 
 Notices Report Content
  * License Data
  * License Text
  * Origin Copyright Text
 
-Components:
+Components: 
 
-ajv 8.17.1: https://github.com/ajv-validator/ajv.git : MIT License
-@babel/helper-string-parser 7.27.1: https://babel.dev/docs/en/next/babel-helper-string-parser : MIT License
-@babel/helper-validator-identifier 7.27.1: https://github.com/babel/babel#readme : MIT License
-@babel/parser 7.28.4: https://babeljs.io/ : MIT License
-@babel/types 7.28.4: https://babeljs.io/ : MIT License
+ajv 8.20.0: https://github.com/ajv-validator/ajv.git : MIT License
+@babel/helper-string-parser 7.29.17: https://babel.dev/docs/en/next/babel-helper-string-parser : MIT License
+@babel/helper-validator-identifier 7.29.17: https://github.com/babel/babel#readme : MIT License
+@babel/parser 7.29.17: https://babeljs.io/ : MIT License
+@babel/types 7.29.17: https://babeljs.io/ : MIT License
 birpc 2.5.0: https://github.com/antfu/birpc#readme : MIT License
 copy-anything 3.0.5: https://github.com/mesqueeb/copy-anything#readme : MIT License
-csstype 3.1.3: https://github.com/frenic/csstype#readme : MIT License
+csstype 3.2.4: https://github.com/frenic/csstype#readme : MIT License
 estree-walker 2.0.2: https://github.com/Rich-Harris/estree-walker#readme : MIT License
 fast-deep-equal v3.1.3: https://github.com/epoberezkin/fast-deep-equal : MIT License
 fast-uri 3.0.6: https://github.com/fastify/fast-uri : BSD 3-clause "New" or "Revised" License
 @heroicons/vue 2.2.0: https://github.com/tailwindlabs/heroicons#readme : MIT License
 hookable 5.5.3: https://github.com/jsless/hookable#readme : MIT License
 is-what 4.1.16: https://github.com/mesqueeb/isWhat#readme : MIT License
-@jridgewell/sourcemap-codec 1.5.5: https://github.com/jridgewell/sourcemap-codec#readme : MIT License
+@jridgewell/sourcemap-codec 1.6.0: https://github.com/jridgewell/sourcemap-codec#readme : MIT License
 json-schema-traverse 1.0.0: https://github.com/epoberezkin/json-schema-traverse : MIT License
-magic-string 0.30.19: https://github.com/rich-harris/magic-string : MIT License
+magic-string 0.30.21: https://github.com/rich-harris/magic-string : MIT License
 mitt 3.0.1: https://github.com/developit/mitt : MIT License
-nanoid 3.3.11: https://github.com/ai/nanoid#readme : MIT License
-node-entities 4.5.0: https://github.com/FB55/node-entities : BSD 2-clause "Simplified" License
+nanoid 3.3.20: https://github.com/ai/nanoid#readme : MIT License
+node-entities 7.0.1: https://github.com/FB55/node-entities : BSD 2-clause "Simplified" License
 perfect-debounce 1.0.0: https://github.com/unjs/perfect-debounce#readme : MIT License
 picocolors 1.1.1: https://github.com/alexeyraspopov/picocolors#readme : ISC License
-pinia 3.0.3: https://github.com/posva/pinia#readme : MIT License
-PostCSS 8.5.6: http://postcss.org/ : MIT License
+pinia 3.0.4: https://github.com/posva/pinia#readme : MIT License
+PostCSS 8.5.34: http://postcss.org/ : MIT License
 require-from-string 2.0.2: https://github.com/floatdrop/require-from-string : MIT License
 rfdc 1.4.1: https://github.com/davidmarkclements/rfdc#readme : MIT License
-source-map-js 1.2.1: https://github.com/7rulnik/source-map : BSD 3-clause "New" or "Revised" License
+source-map-js 1.3.0: https://github.com/7rulnik/source-map : BSD 3-clause "New" or "Revised" License
 speakingurl 14.0.1: https://github.com/pid/speakingurl : BSD 3-clause "New" or "Revised" License
 superjson 2.2.2: https://github.com/lapwinglabs/superjson : MIT License
-TypeScript 5.6.3: http://www.typescriptlang.org/ : Apache License 2.0
+TypeScript 5.9.3: http://www.typescriptlang.org/ : Apache License 2.0
 @types/web-bluetooth 0.0.21: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/web-bluetooth : MIT License
-uuid 11.1.0: https://github.com/uuidjs/uuid : MIT License
-@vue/compiler-core 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-core#readme : MIT License
-@vue/compiler-dom 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-dom#readme : MIT License
-@vue/compiler-sfc 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-sfc#readme : MIT License
-@vue/compiler-ssr 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-ssr#readme : MIT License
+uuid 11.1.1: https://github.com/uuidjs/uuid : MIT License
+@vue/compiler-core 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-core#readme : MIT License
+@vue/compiler-dom 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-dom#readme : MIT License
+@vue/compiler-sfc 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-sfc#readme : MIT License
+@vue/compiler-ssr 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-ssr#readme : MIT License
 @vue/devtools-api 7.7.7: https://github.com/vuejs/vue-devtools#readme : MIT License
 @vue/devtools-kit 7.7.7: https://github.com/vuejs/devtools-next#readme : MIT License
 @vue/devtools-shared 7.7.7: https://github.com/vuejs/devtools-next#readme : MIT License
-Vue.js 3.5.22: https://vuejs.org/ : MIT License
-@vue/reactivity 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/reactivity#readme : MIT License
-@vue/runtime-core 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/runtime-core#readme : MIT License
-@vue/runtime-dom 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/runtime-dom#readme : MIT License
-@vue/server-renderer 3.5.22: https://github.com/vuejs/vue/tree/dev/packages/server-renderer#readme : MIT License
-@vue/shared 3.5.22: https://github.com/vuejs/vue-next/tree/master/packages/shared#readme : MIT License
+Vue.js 3.5.47: https://vuejs.org/ : MIT License
+@vue/reactivity 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/reactivity#readme : MIT License
+@vue/runtime-core 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/runtime-core#readme : MIT License
+@vue/runtime-dom 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/runtime-dom#readme : MIT License
+@vue/server-renderer 3.5.47: https://github.com/vuejs/vue/tree/dev/packages/server-renderer#readme : MIT License
+@vue/shared 3.5.47: https://github.com/vuejs/vue-next/tree/master/packages/shared#readme : MIT License
 @vueuse/core 13.9.0: https://github.com/antfu/vueuse#readme : MIT License
 @vueuse/metadata 13.9.0: https://github.com/vueuse/vueuse/tree/main/packages/metadata#readme : MIT License
 @vueuse/shared 13.9.0: https://github.com/antfu/vueuse/tree/master/packages/shared#readme : MIT License
-yaml 2.8.1: https://github.com/tj/js-yaml : ISC License
-zeekay/highlight.js 11.11.1: https://github.com/zeekay/highlight.js : BSD 3-clause "New" or "Revised" License
+yaml 2.9.1: https://github.com/tj/js-yaml : ISC License
+zeekay/highlight.js 11.12.0: https://github.com/highlightjs/highlight.js : BSD 3-clause "New" or "Revised" License
 
-Copyright Text:
+Copyright Text: 
 
-ajv 8.17.1 npmjs:ajv/8.17.1: https://github.com/ajv-validator/ajv.git
+ajv 8.20.0 npmjs:ajv/8.20.0: https://github.com/ajv-validator/ajv.git
 	Copyright (c) 2015-2021 Evgeny Poberezkin
-@babel/helper-string-parser 7.27.1 npmjs:@babel/helper-string-parser/7.27.1: https://babel.dev/docs/en/next/babel-helper-string-parser
-	Copyright (c) 2014present Sebastian McKenzie and other contributors
-@babel/helper-validator-identifier 7.27.1 npmjs:@babel/helper-validator-identifier/7.27.1: https://github.com/babel/babel#readme
-	Copyright (c) 2014present Sebastian McKenzie and other contributors
-@babel/parser 7.28.4 npmjs:@babel/parser/7.28.4: https://babeljs.io/
-	Copyright (c) 2012-2014 by various contributors (see AUTHORS)
-@babel/types 7.28.4 npmjs:@babel/types/7.28.4: https://babeljs.io/
-	Copyright (c) 2014present Sebastian McKenzie and other contributors
-birpc 2.5.0 npmjs:birpc/2.5.0: https://github.com/antfu/birpc#readme
+@babel/helper-string-parser 7.29.17 npmjs:@babel/helper-string-parser/7.29.17: https://babel.dev/docs/en/next/babel-helper-string-parser
 	No Copyrights found
+@babel/helper-validator-identifier 7.29.17 npmjs:@babel/helper-validator-identifier/7.29.17: https://github.com/babel/babel#readme
+	No Copyrights found
+@babel/parser 7.29.17 npmjs:@babel/parser/7.29.17: https://babeljs.io/
+	No Copyrights found
+@babel/types 7.29.17 npmjs:@babel/types/7.29.17: https://babeljs.io/
+	No Copyrights found
+birpc 2.5.0 npmjs:birpc/2.5.0: https://github.com/antfu/birpc#readme
+	Copyright (c) 2021 Anthony Fu <https://github.com/antfu>
 copy-anything 3.0.5 npmjs:copy-anything/3.0.5: https://github.com/mesqueeb/copy-anything#readme
 	Copyright (c) 2018 Luca Ban - Mesqueeb
-csstype 3.1.3 npmjs:csstype/3.1.3: https://github.com/frenic/csstype#readme
+csstype 3.2.4 npmjs:csstype/3.2.4: https://github.com/frenic/csstype#readme
 	Copyright (c) 2017-2018 Fredrik Nicol
 estree-walker 2.0.2 npmjs:estree-walker/2.0.2: https://github.com/Rich-Harris/estree-walker#readme
 	Copyright (c) 201520
@@ -95,62 +96,54 @@ hookable 5.5.3 npmjs:hookable/5.5.3: https://github.com/jsless/hookable#readme
 	Copyright (c) Pooya Parsa pooya@pi0.io
 is-what 4.1.16 npmjs:is-what/4.1.16: https://github.com/mesqueeb/isWhat#readme
 	Copyright (c) 2018 Luca Ban - Mesqueeb
-@jridgewell/sourcemap-codec 1.5.5 npmjs:@jridgewell/sourcemap-codec/1.5.5: https://github.com/jridgewell/sourcemap-codec#readme
-	Copyright (c) 2024 Justin Ridgewell <justin@ridgewell.name>
+@jridgewell/sourcemap-codec 1.6.0 npmjs:@jridgewell/sourcemap-codec/1.6.0: https://github.com/jridgewell/sourcemap-codec#readme
+	Copyright (c) 2015 Rich Harris
 json-schema-traverse 1.0.0 npmjs:json-schema-traverse/1.0.0: https://github.com/epoberezkin/json-schema-traverse
 	Copyright (c) 2017 Evgeny Poberezkin Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the S
-magic-string 0.30.19 npmjs:magic-string/0.30.19: https://github.com/rich-harris/magic-string
+magic-string 0.30.21 npmjs:magic-string/0.30.21: https://github.com/rich-harris/magic-string
 	Copyright (c) 2018 Rich Harris
 mitt 3.0.1 npmjs:mitt/3.0.1: https://github.com/developit/mitt
 	Copyright (c) 2021 Jason Miller
-nanoid 3.3.11 npmjs:nanoid/3.3.11: https://github.com/ai/nanoid#readme
-	Copyright (c) 2017 Andrey Sitnik <andrey@sitnik.ru>
-node-entities 4.5.0 npmjs:entities/4.5.0: https://github.com/FB55/node-entities
+nanoid 3.3.20 npmjs:nanoid/3.3.20: https://github.com/ai/nanoid#readme
+	Copyright (c) 2017 Andrey Sitnik <andrey@sitnik.es>
+node-entities 7.0.1 npmjs:entities/7.0.1: https://github.com/FB55/node-entities
 	Copyright (c) Felix B
 perfect-debounce 1.0.0 npmjs:perfect-debounce/1.0.0: https://github.com/unjs/perfect-debounce#readme
 	Copyright (c) Pooya Parsa <pooya@pi0.io>
 picocolors 1.1.1 npmjs:picocolors/1.1.1: https://github.com/alexeyraspopov/picocolors#readme
-	Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov
-pinia 3.0.3 npmjs:pinia/3.0.3: https://github.com/posva/pinia#readme
+	Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov 
+pinia 3.0.4 npmjs:pinia/3.0.4: https://github.com/posva/pinia#readme
 	Copyright (c) 2019present Eduardo San Martin Morote
 	Copyright (c) 2025 Eduardo San Martin Morote
-PostCSS 8.5.6 npmjs:postcss/8.5.6: http://postcss.org/
-	Copyright (c) 2013 Andrey Sitnik <andrey@sitnik.ru>
+PostCSS 8.5.34 npmjs:postcss/8.5.34: http://postcss.org/
+	No Copyrights found
 require-from-string 2.0.2 npmjs:require-from-string/2.0.2: https://github.com/floatdrop/require-from-string
 	Copyright (c) Vsevolod Strukchinsky <floatdrop@gmail.com> (github.com/floatdrop) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentat
 rfdc 1.4.1 npmjs:rfdc/1.4.1: https://github.com/davidmarkclements/rfdc#readme
 	Copyright (c) 2019 "David Mark Clements <david.mark.clements@gmail.com>"
-source-map-js 1.2.1 npmjs:source-map-js/1.2.1: https://github.com/7rulnik/source-map
-	Copyright (c) 2009-2011 Mozilla Foundation and contributors All rights reserved
-	Copyright (c) 2009-2011, 2014 Mozilla Foundation and contributors
-	Copyright (c) 2011 The Closure Compiler Authors. All rights reserved
+source-map-js 1.3.0 npmjs:source-map-js/1.3.0: https://github.com/7rulnik/source-map
+	Copyright (c) 2009-2011 Mozilla Foundation and contributors. All rights reserved.
 speakingurl 14.0.1 npmjs:speakingurl/14.0.1: https://github.com/pid/speakingurl
 	Copyright (c) 2013-2017 Sascha Droste <pid@posteo.net> All rights reserved
 	Copyright (c) 2013-2017 Sascha Droste pid@posteo.net All rights reserved
 superjson 2.2.2 npmjs:superjson/2.2.2: https://github.com/lapwinglabs/superjson
 	Copyright (c) 2020 Simon Knott and superjson contributors
-TypeScript 5.6.3 npmjs:typescript/5.6.3: http://www.typescriptlang.org/
+TypeScript 5.9.3 npmjs:typescript/5.9.3: http://www.typescriptlang.org/
 	Copyright (c) 1991-2017 Unicode, Inc. All rights reserved
 	Copyright (c) 2018 The Khronos Group Inc.
-	Copyright (c) 2018 WHATWG (Apple, Google, Mozilla, Microsoft). This work is licensed under a Creative Commons Attribution 4.0 International License: Attribution 4.0 International
-	Copyright (c) copyright--then that use is not regulated by the license. Our licenses grant only permissions under copyright and certain other rights that a licensor has authority to grant. Use of the licensed mater
-	Copyright (c) grant, you must include an attribution to the Specification in any derivative work you make based on the Specification. That attribution must include, at minimum, the Specification name and
-	Copyright (c) Grant. I grant to you a perpetual (for the duration of the applicable copyright), worldwide, non-exclusive, no-charge, royalty-free, copyright license, without any obligation for accounting
-	Copyright (c) in this work will at all times remain with copyright holders.
-	Copyright (c) including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized. For purposes of this Pub
+	Copyright (c) 2018 WHATWG (Apple, Google, Mozilla, Microsoft)
 	Copyright (c) Microsoft Corporation. All rights reserved
-	Copyright (c) or patent rights granted under this Agreement, and any person that person or entity controls.
 @types/web-bluetooth 0.0.21 npmjs:@types/web-bluetooth/0.0.21: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/web-bluetooth
 	Copyright (c) Microsoft Corporation.
-uuid 11.1.0 npmjs:uuid/11.1.0: https://github.com/uuidjs/uuid
+uuid 11.1.1 npmjs:uuid/11.1.1: https://github.com/uuidjs/uuid
 	Copyright (c) 2010-2020 Robert Kieffer and other contributors
-@vue/compiler-core 3.5.22 npmjs:@vue/compiler-core/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-core#readme
+@vue/compiler-core 3.5.47 npmjs:@vue/compiler-core/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-core#readme
 	No Copyrights found
-@vue/compiler-dom 3.5.22 npmjs:@vue/compiler-dom/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-dom#readme
+@vue/compiler-dom 3.5.47 npmjs:@vue/compiler-dom/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-dom#readme
 	No Copyrights found
-@vue/compiler-sfc 3.5.22 npmjs:@vue/compiler-sfc/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-sfc#readme
+@vue/compiler-sfc 3.5.47 npmjs:@vue/compiler-sfc/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-sfc#readme
 	No Copyrights found
-@vue/compiler-ssr 3.5.22 npmjs:@vue/compiler-ssr/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/compiler-ssr#readme
+@vue/compiler-ssr 3.5.47 npmjs:@vue/compiler-ssr/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/compiler-ssr#readme
 	No Copyrights found
 @vue/devtools-api 7.7.7 npmjs:@vue/devtools-api/7.7.7: https://github.com/vuejs/vue-devtools#readme
 	Copyright (c) 2023 webfansplz
@@ -158,17 +151,17 @@ uuid 11.1.0 npmjs:uuid/11.1.0: https://github.com/uuidjs/uuid
 	Copyright (c) 2023 webfansplz
 @vue/devtools-shared 7.7.7 npmjs:@vue/devtools-shared/7.7.7: https://github.com/vuejs/devtools-next#readme
 	Copyright (c) 2023 webfansplz
-Vue.js 3.5.22 npmjs:vue/3.5.22: https://vuejs.org/
+Vue.js 3.5.47 npmjs:vue/3.5.47: https://vuejs.org/
 	No Copyrights found
-@vue/reactivity 3.5.22 npmjs:@vue/reactivity/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/reactivity#readme
+@vue/reactivity 3.5.47 npmjs:@vue/reactivity/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/reactivity#readme
 	No Copyrights found
-@vue/runtime-core 3.5.22 npmjs:@vue/runtime-core/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/runtime-core#readme
+@vue/runtime-core 3.5.47 npmjs:@vue/runtime-core/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/runtime-core#readme
 	No Copyrights found
-@vue/runtime-dom 3.5.22 npmjs:@vue/runtime-dom/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/runtime-dom#readme
+@vue/runtime-dom 3.5.47 npmjs:@vue/runtime-dom/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/runtime-dom#readme
 	No Copyrights found
-@vue/server-renderer 3.5.22 npmjs:@vue/server-renderer/3.5.22: https://github.com/vuejs/vue/tree/dev/packages/server-renderer#readme
+@vue/server-renderer 3.5.47 npmjs:@vue/server-renderer/3.5.47: https://github.com/vuejs/vue/tree/dev/packages/server-renderer#readme
 	No Copyrights found
-@vue/shared 3.5.22 npmjs:@vue/shared/3.5.22: https://github.com/vuejs/vue-next/tree/master/packages/shared#readme
+@vue/shared 3.5.47 npmjs:@vue/shared/3.5.47: https://github.com/vuejs/vue-next/tree/master/packages/shared#readme
 	No Copyrights found
 @vueuse/core 13.9.0 npmjs:@vueuse/core/13.9.0: https://github.com/antfu/vueuse#readme
 	Copyright (c) 2019PRESENT Anthony Fu<https://github.com/antfu>
@@ -176,21 +169,15 @@ Vue.js 3.5.22 npmjs:vue/3.5.22: https://vuejs.org/
 	Copyright (c) 2019PRESENT Anthony Fu<https://github.com/antfu>
 @vueuse/shared 13.9.0 npmjs:@vueuse/shared/13.9.0: https://github.com/antfu/vueuse/tree/master/packages/shared#readme
 	Copyright (c) 2019PRESENT Anthony Fu<https://github.com/antfu>
-yaml 2.8.1 npmjs:yaml/2.8.1: https://github.com/tj/js-yaml
-	Copyright (c) Eemeli Aro <eemeli@gmail.com> Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice
-zeekay/highlight.js 11.11.1 npmjs:highlight.js/11.11.1: https://github.com/zeekay/highlight.js
-	Copyright (c) 2006 Ivan Sagalaev. All rights reserved
-	Copyright (c) 2017present Arctic Ice Studio <development@arcticicestudio.com>
-	Copyright (c) 2017present Sven Greb <development@svengreb.de>
-	Copyright (c) 2018 Sarah Drasner
-	Copyright (c) 2020-2021 Jim Mason <jmason@ibinx.com>
-	Copyright (c) 2021 Felipe Contreras <felipe.contreras@gmail.com> Website: https://github.com/felipec/vim-felipec
-	Copyright (c) Taufik Nurrohman <hi@taufik-nurrohman.com> Maintainer: @taufik-nurrohman
+yaml 2.9.1 npmjs:yaml/2.9.1: https://github.com/tj/js-yaml
+	Copyright (c) Eemeli Aro <eemeli@gmail.com>
+zeekay/highlight.js 11.12.0 npmjs:highlight.js/11.12.0: https://github.com/highlightjs/highlight.js
+	No Copyrights found
 
-Licenses:
+Licenses: 
 
 Apache License 2.0
-(TypeScript 5.6.3)
+(TypeScript 5.9.3)
 
 Apache License
 Version 2.0, January 2004
@@ -377,7 +364,7 @@ third-party archives.
 ---
 
 BSD 2-clause "Simplified" License
-(node-entities 4.5.0)
+(node-entities 7.0.1)
 
 BSD Two Clause License
 ======================
@@ -424,7 +411,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ---
 
 BSD 3-clause "New" or "Revised" License
-(fast-uri 3.0.6, source-map-js 1.2.1, zeekay/highlight.js 11.11.1)
+(fast-uri 3.0.6, source-map-js 1.3.0, zeekay/highlight.js 11.12.0)
 
 Copyright (c) <YEAR>, <OWNER>
 All rights reserved.
@@ -458,7 +445,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ---
 
 ISC License
-(picocolors 1.1.1, yaml 2.8.1)
+(picocolors 1.1.1, yaml 2.9.1)
 
 ISC License (ISCL)
 ==================
@@ -520,7 +507,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ---
 
 MIT License
-(@babel/helper-string-parser 7.27.1, @babel/helper-validator-identifier 7.27.1, @babel/parser 7.28.4, @babel/types 7.28.4, @heroicons/vue 2.2.0, @jridgewell/sourcemap-codec 1.5.5, @types/web-bluetooth 0.0.21, @vue/compiler-core 3.5.22, @vue/compiler-dom 3.5.22, @vue/compiler-sfc 3.5.22, @vue/compiler-ssr 3.5.22, @vue/devtools-api 7.7.7, @vue/devtools-kit 7.7.7, @vue/devtools-shared 7.7.7, @vue/reactivity 3.5.22, @vue/runtime-core 3.5.22, @vue/runtime-dom 3.5.22, @vue/server-renderer 3.5.22, @vue/shared 3.5.22, @vueuse/core 13.9.0, @vueuse/metadata 13.9.0, @vueuse/shared 13.9.0, ajv 8.17.1, birpc 2.5.0, copy-anything 3.0.5, csstype 3.1.3, hookable 5.5.3, is-what 4.1.16, magic-string 0.30.19, mitt 3.0.1, nanoid 3.3.11, perfect-debounce 1.0.0, pinia 3.0.3, PostCSS 8.5.6, rfdc 1.4.1, superjson 2.2.2, uuid 11.1.0, Vue.js 3.5.22)
+(@babel/helper-string-parser 7.29.17, @babel/helper-validator-identifier 7.29.17, @babel/parser 7.29.17, @babel/types 7.29.17, @heroicons/vue 2.2.0, @jridgewell/sourcemap-codec 1.6.0, @types/web-bluetooth 0.0.21, @vue/compiler-core 3.5.47, @vue/compiler-dom 3.5.47, @vue/compiler-sfc 3.5.47, @vue/compiler-ssr 3.5.47, @vue/devtools-api 7.7.7, @vue/devtools-kit 7.7.7, @vue/devtools-shared 7.7.7, @vue/reactivity 3.5.47, @vue/runtime-core 3.5.47, @vue/runtime-dom 3.5.47, @vue/server-renderer 3.5.47, @vue/shared 3.5.47, @vueuse/core 13.9.0, @vueuse/metadata 13.9.0, @vueuse/shared 13.9.0, ajv 8.20.0, birpc 2.5.0, copy-anything 3.0.5, csstype 3.2.4, hookable 5.5.3, is-what 4.1.16, magic-string 0.30.21, mitt 3.0.1, nanoid 3.3.20, perfect-debounce 1.0.0, pinia 3.0.4, PostCSS 8.5.34, rfdc 1.4.1, superjson 2.2.2, uuid 11.1.1, Vue.js 3.5.47)
 
 The MIT License
 ===============

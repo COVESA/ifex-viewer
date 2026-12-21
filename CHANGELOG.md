@@ -1,6 +1,6 @@
 # IFEX Viewer Changelog
 
-## v1.5.0 (2026-12-18)
+## v1.5.0 (2026-12-21)
 
 ### Features
 
