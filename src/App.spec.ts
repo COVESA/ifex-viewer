@@ -1088,5 +1088,11 @@ namespaces:
       expect(within(screen.getByTestId('sidenav')).getByText('My Company')).toBeInTheDocument();
       expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
     });
+
+    it('should omit the logo when the logo slot is empty', () => {
+      renderComponent(props, { logo: '<span></span>' });
+
+      expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
+    });
   });
 });

@@ -178,6 +178,14 @@ Replaces the IFEX logo at the top of the sidenav.
 </ifex-viewer>
 ```
 
+To omit the logo entirely, pass an empty element:
+
+```html
+<ifex-viewer>
+  <span slot="logo"></span>
+</ifex-viewer>
+```
+
 ### Headline of a detail page
 
 **Slot name: `<dotNotationPath>-headline`**
