@@ -8,15 +8,12 @@
 
 @theme {
   --font-*: initial;
-  --font-sans: var(--ifex-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
 
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-primary: var(--ifex-color-primary, #28819d);
-  --color-primary-light: var(--ifex-color-primary, #2f94b6);
 
   --color-gray-100: #f4f4f4;
   --color-gray-200: #dbdbdb;
@@ -68,10 +65,24 @@
   --color-yellow-800: #745f00;
   --color-yellow-900: #463900;
 
+  /* For some reason these variables are not bundled and has to be redefined here */
+  --tw-border-style: solid;
+  --tw-inset-shadow: 0 0 #0000;
+  --tw-inset-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+@theme inline {
   /*
     Public customization tokens (--ifex-*). Consumers set them on the <ifex-viewer> element.
     Tokens with a dark-mode counterpart use the --ifex-dark-* prefix. See docs/guide/integration/customization.md.
+    `inline` makes utilities reference the --ifex-* variable directly, so it is resolved on the element itself
+    (inheriting from <ifex-viewer> or any ancestor) instead of once on :root/:host.
   */
+  --font-sans: var(--ifex-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  --color-primary: var(--ifex-color-primary, #28819d);
+  --color-primary-light: var(--ifex-color-primary, #2f94b6);
   --radius-viewer: var(--ifex-border-radius, 0.375rem);
 
   --color-surface: var(--ifex-content-background, #ffffff);
@@ -105,13 +116,6 @@
   --color-badge-typedef-text: var(--ifex-badge-typedef-color, #f4f4f4);
   --color-badge-property-bg: var(--ifex-badge-property-background, #bbbbbb);
   --color-badge-property-text: var(--ifex-badge-property-color, #262626);
-
-  /* For some reason these variables are not bundled and has to be redefined here */
-  --tw-border-style: solid;
-  --tw-inset-shadow: 0 0 #0000;
-  --tw-inset-ring-shadow: 0 0 #0000;
-  --tw-ring-offset-shadow: 0 0 #0000;
-  --tw-ring-shadow: 0 0 #0000;
 }
 
 @layer base {

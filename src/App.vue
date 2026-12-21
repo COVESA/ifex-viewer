@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
     data-testid="ifex-viewer-container"
     :data-color-mode="isDarkMode ? 'dark' : 'light'"
     :class="[currentSidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse', { dark: isDarkMode }]"
-    class="h-full flex min-h-full border border-outline dark:border-outline-dark rounded-viewer overflow-hidden"
+    class="font-sans h-full flex min-h-full border border-outline dark:border-outline-dark rounded-viewer overflow-hidden"
   >
     <template v-if="activeView?.length">
       <span class="sr-only" role="status" aria-atomic="true">{{ selectionAnnouncement }}</span>
