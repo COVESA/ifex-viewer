@@ -1035,4 +1035,58 @@ namespaces:
       expect(within(getHeadline()).queryByText('Battleship')).not.toBeInTheDocument();
     });
   });
+  describe('customization', () => {
+    const props: IfexViewerProps = { specifications: [specificationItemMock], layout: { sidenavPosition: 'left' } };
+
+    const mockPrefersDark = (matches: boolean) =>
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn().mockImplementation((query: string) => ({ matches, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      );
+
+    it('should render in light mode by default', () => {
+      renderComponent(props);
+
+      expect(screen.getByTestId('ifex-viewer-container')).not.toHaveClass('dark');
+    });
+
+    it('should render in dark mode when color mode is dark', () => {
+      renderComponent({ ...props, colorMode: 'dark' });
+
+      expect(screen.getByTestId('ifex-viewer-container')).toHaveClass('dark');
+    });
+
+    it.each([
+      { prefersDark: true, expectedDark: true },
+      { prefersDark: false, expectedDark: false },
+    ])('should follow the system preference (prefers dark: $prefersDark) when color mode is auto', ({ prefersDark, expectedDark }) => {
+      mockPrefersDark(prefersDark);
+
+      renderComponent({ ...props, colorMode: 'auto' });
+
+      expect(screen.getByTestId('ifex-viewer-container').classList.contains('dark')).toBe(expectedDark);
+      vi.unstubAllGlobals();
+    });
+
+    it('should switch color mode when the prop changes', async () => {
+      const { rerender } = renderComponent({ ...props, colorMode: 'light' });
+
+      await rerender({ ...props, colorMode: 'dark' });
+
+      expect(screen.getByTestId('ifex-viewer-container')).toHaveClass('dark');
+    });
+
+    it('should show the default IFEX logo when no logo slot is provided', () => {
+      renderComponent(props);
+
+      expect(screen.getByRole('img', { name: 'IFEX Logo' })).toBeInTheDocument();
+    });
+
+    it('should replace the IFEX logo with the logo slot content', () => {
+      renderComponent(props, { logo: '<span>My Company</span>' });
+
+      expect(within(screen.getByTestId('sidenav')).getByText('My Company')).toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
+    });
+  });
 });

@@ -109,6 +109,16 @@ const SCROLL_CONTAINER_ID = 'scroll-container';
 
 const { editorSize, ifexViewerSize, startResizing } = useEditorResizing(codemirrorInstance);
 
+// Customization controls. 'docs' follows the theme of the documentation page.
+const colorModeOption = ref<'docs' | 'light' | 'dark' | 'auto'>('docs');
+const viewerColorMode = computed(() => (colorModeOption.value === 'docs' ? (isDark.value ? 'dark' : 'light') : colorModeOption.value));
+const DEFAULT_PRIMARY_COLOR = '#28819d';
+const primaryColor = ref(DEFAULT_PRIMARY_COLOR);
+const viewerStyle = computed(() => ({
+  width: ifexViewerSize.value + 'px',
+  ...(primaryColor.value !== DEFAULT_PRIMARY_COLOR && { '--ifex-color-primary': primaryColor.value }),
+}));
+
 const calculateSizes = () => {
   const parentElement = document.getElementById(SCROLL_CONTAINER_ID)?.parentElement;
   if (parentElement) {
@@ -270,6 +280,20 @@ watch(files, async newFiles => {
         <input v-model="syncEditorPosition" type="checkbox" name="sync-editor-position" />
         Sync cursor position with viewer
       </label>
+      <div class="separator"></div>
+      <label class="control">
+        Color mode
+        <select v-model="colorModeOption" name="color-mode">
+          <option value="docs">Same as docs</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="auto">Auto (system)</option>
+        </select>
+      </label>
+      <label class="control" title="Sets the --ifex-color-primary CSS custom property.">
+        Primary color
+        <input v-model="primaryColor" type="color" name="primary-color" />
+      </label>
     </div>
     <div class="playground-container">
       <div :id="SCROLL_CONTAINER_ID" ref="editor" class="editor" :style="{ width: editorSize + 'px' }"></div>
@@ -278,10 +302,11 @@ watch(files, async newFiles => {
         <!-- eslint-disable-next-line vue/html-self-closing -->
         <ifex-viewer
           ref="viewer"
-          :style="{ width: ifexViewerSize + 'px' }"
+          :style="viewerStyle"
           :specifications="ifexSpecificationItems"
           :layout="{ sidenavPosition: 'right' }"
-          :class="isDark ? 'ifex-viewer-playground dark' : 'ifex-viewer-playground'"
+          :color-mode="viewerColorMode"
+          class="ifex-viewer-playground"
         ></ifex-viewer>
       </div>
     </div>
@@ -333,8 +358,21 @@ watch(files, async newFiles => {
 
 .action-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.control select {
+  border: 1px solid var(--vp-input-border-color);
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
 }
 
 .separator {

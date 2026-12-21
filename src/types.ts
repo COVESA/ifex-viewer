@@ -8,6 +8,13 @@ import { AST } from './types/ifex-core';
 
 export type SidenavPosition = 'left' | 'right';
 
+/**
+ * - `light`: Always render the light theme.
+ * - `dark`: Always render the dark theme.
+ * - `auto`: Follow the user's operating system preference (`prefers-color-scheme`).
+ */
+export type IfexViewerColorMode = 'light' | 'dark' | 'auto';
+
 export interface IfexViewerLayout {
   /**
    * Determines whether the side navigation is positioned on the left or right side of the viewer.
@@ -48,6 +55,10 @@ export interface IfexViewerProps {
    * Defaults to `Meta+G` on macOS and `Control+G` on other platforms.
    */
   searchShortcut?: IfexViewerSearchShortcut;
+  /**
+   * Color mode of the viewer. Defaults to `light`.
+   */
+  colorMode?: IfexViewerColorMode;
 }
 
 /**

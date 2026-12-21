@@ -3,11 +3,13 @@ SPDX-License-Identifier: Apache-2.0
 SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 -->
 <template>
-  <div ref="sidenavEl" :class="sidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse'" class="flex h-full self-stretch bg-gray-100 dark:bg-gray-900" data-testid="sidenav">
+  <div ref="sidenavEl" :class="sidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse'" class="flex h-full self-stretch bg-sidenav dark:bg-sidenav-dark" data-testid="sidenav">
     <div class="flex flex-col h-full">
       <div class="p-4 flex justify-between items-center">
         <h1>
-          <img src="../../assets/logo.svg" type="image/svg+xml" class="h-10" alt="IFEX Logo" />
+          <slot name="logo">
+            <IfexLogo />
+          </slot>
         </h1>
         <button
           type="button"
@@ -28,7 +30,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
         class="flex flex-col gap-2 h-full border-t border-t-gray-300 px-4 pt-3 pb-7 overflow-auto self-stretch relative scrollbar-gutter"
       >
         <!-- top-auto class required so that the div stays sticky only on the x-axis -->
-        <div class="flex flex-col gap-3 sticky left-0 top-auto bg-gray-100 dark:bg-gray-900">
+        <div class="flex flex-col gap-3 sticky left-0 top-auto bg-sidenav dark:bg-sidenav-dark">
           <Tabs
             v-if="showTabs"
             :tabs="[ViewTabs.MERGE_VIEW, ViewTabs.LAYERED_VIEW]"
@@ -80,7 +82,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
       </div>
     </div>
     <div
-      class="block cursor-col-resize w-[6px] bg-gray-300 border-x-2 border-l-gray-100 dark:border-l-gray-900 border-r-white dark:border-r-gray-800 hover:border-x-gray-600 dark:bg-gray-400 hover:bg-gray-600 transition-colors"
+      class="block cursor-col-resize w-[6px] bg-gray-300 border-x-2 border-l-sidenav dark:border-l-sidenav-dark border-r-surface dark:border-r-surface-dark hover:border-x-gray-600 dark:bg-gray-400 hover:bg-gray-600 transition-colors"
       data-testid="resizer"
       @mousedown="startResizing"
     ></div>
@@ -88,6 +90,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 </template>
 
 <script setup lang="ts">
+import IfexLogo from '../shared/components/icons/IfexLogo.vue';
 import { ChevronUpDownIcon } from '@heroicons/vue/24/outline';
 import { computed, ref, useId } from 'vue';
 import Button from '../shared/components/button/Button.vue';
