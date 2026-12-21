@@ -6,14 +6,14 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
   <div ref="sidenavEl" :class="sidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse'" class="flex h-full self-stretch bg-sidenav dark:bg-sidenav-dark" data-testid="sidenav">
     <div class="flex flex-col h-full">
       <div class="p-4 flex justify-between items-center">
-        <h1>
+        <h1 v-if="!hideLogo">
           <slot name="logo">
             <IfexLogo />
           </slot>
         </h1>
         <button
           type="button"
-          class="cursor-pointer text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-200 transition-colors"
+          class="ml-auto cursor-pointer text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-200 transition-colors"
           data-testid="btn-change-sidenav-position"
           title="Change the position of the side-navigation"
           @click="emits('sidenavPositionChanged')"
@@ -105,7 +105,7 @@ import SearchResults from './search-results/SearchResults.vue';
 import ViewLeftIcon from '../shared/components/icons/ViewLeftIcon.vue';
 import ViewRightIcon from '../shared/components/icons/ViewRightIcon.vue';
 
-const { treeModel, selectedNodeId, showTabs = true, sidenavPosition, searchShortcut } = defineProps<SidenavProps>();
+const { treeModel, selectedNodeId, showTabs = true, sidenavPosition, searchShortcut, hideLogo = false } = defineProps<SidenavProps>();
 
 // eslint-disable-next-line no-unused-vars
 const emits = defineEmits<{ (e: 'nodeSelected', nodeId: string): void; (e: 'viewTabChanged', tabName: ViewTabs): void; (e: 'sidenavPositionChanged'): void }>();

@@ -77,6 +77,14 @@ Sets the color mode of the viewer. Can also be set via the `color-mode` attribut
 
 See [Customization](/guide/integration/customization) for CSS custom properties to style the viewer.
 
+### `hideLogo?: boolean`
+
+Hides the logo at the top of the sidenav, including content passed to the [`logo` slot](#logo). Can also be set via the `hide-logo` attribute. Default is `false`.
+
+```html
+<ifex-viewer hide-logo></ifex-viewer>
+```
+
 ## Events
 
 ### `specloaded`
@@ -178,13 +186,7 @@ Replaces the IFEX logo at the top of the sidenav.
 </ifex-viewer>
 ```
 
-To omit the logo entirely, pass an empty element:
-
-```html
-<ifex-viewer>
-  <span slot="logo"></span>
-</ifex-viewer>
-```
+To hide the logo, use the [`hideLogo`](#hidelogo-boolean) property.
 
 ### Headline of a detail page
 

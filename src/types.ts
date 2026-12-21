@@ -59,6 +59,10 @@ export interface IfexViewerProps {
    * Color mode of the viewer. Defaults to `light`.
    */
   colorMode?: IfexViewerColorMode;
+  /**
+   * Hides the logo at the top of the sidenav. Defaults to `false`.
+   */
+  hideLogo?: boolean;
 }
 
 /**

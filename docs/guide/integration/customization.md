@@ -110,7 +110,11 @@ Replace the IFEX logo at the top of the side navigation with the `logo` slot. Th
 </ifex-viewer>
 ```
 
-To hide the logo, pass an empty element: `<span slot="logo"></span>`.
+To hide the logo, set the `hide-logo` attribute (or the `hideLogo` property):
+
+```html
+<ifex-viewer hide-logo></ifex-viewer>
+```
 
 ::: tip
 Slotted content belongs to your page, so style it with your own CSS.

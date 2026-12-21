@@ -16,6 +16,7 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
         :show-tabs="hasMoreThanOneLayer"
         :sidenav-position="currentSidenavPosition"
         :search-shortcut="searchShortcut"
+        :hide-logo="hideLogo"
         @node-selected="onNodeSelected"
         @view-tab-changed="viewerModelStore.changeSelectedView"
         @sidenav-position-changed="changeSidenavPosition"
@@ -77,6 +78,7 @@ const {
   specifications,
   searchShortcut,
   colorMode = 'light',
+  hideLogo = false,
   layout = {
     sidenavPosition: 'left',
   },

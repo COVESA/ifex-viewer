@@ -1089,10 +1089,12 @@ namespaces:
       expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
     });
 
-    it('should omit the logo when the logo slot is empty', () => {
-      renderComponent(props, { logo: '<span></span>' });
+    it('should hide the logo when hideLogo is set', () => {
+      renderComponent({ ...props, hideLogo: true }, { logo: '<span>My Company</span>' });
 
       expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
+      expect(screen.queryByText('My Company')).not.toBeInTheDocument();
+      expect(screen.getByTitle('Change the position of the side-navigation')).toBeInTheDocument();
     });
   });
 });
