@@ -1,5 +1,18 @@
 # IFEX Viewer Changelog
 
+## v1.5.0 (2026-12-21)
+
+### Features
+
+- Configure the keyboard shortcut for focusing sidenav search by platform via the `searchShortcut` property ([#129](https://github.com/COVESA/ifex-viewer/pull/129)).
+
+### Bug Fixes
+
+- Improve keyboard and screen-reader accessibility across the viewer, including navigation, tabs, and controls ([#140](https://github.com/COVESA/ifex-viewer/pull/140)).
+- Prevent prototype pollution when merging layers containing unsafe YAML keys or names ([#100](https://github.com/COVESA/ifex-viewer/pull/100)).
+- Avoid crashes when a specification contains a non-array namespaces value ([#102](https://github.com/COVESA/ifex-viewer/pull/102)).
+- Remove the mouseup listener after each sidenav resize interaction ([#101](https://github.com/COVESA/ifex-viewer/pull/101)).
+
 ## v1.4.0 (2025-10-10)
 
 ### Features
