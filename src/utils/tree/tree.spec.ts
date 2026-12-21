@@ -910,7 +910,7 @@ describe('tree', () => {
         },
       ];
 
-      const instancePath = '/namespaces/1/interfaces/0';
+      const instancePath = '/namespaces/1/interface';
       const errorObject: ErrorObject = {
         instancePath,
         keyword: 'additionalProperties',
@@ -918,9 +918,9 @@ describe('tree', () => {
         schemaPath: '#/additionalProperties',
         message: 'must NOT have additional properties',
       };
-      const nestedInterfaceInstancePath = '/namespaces/0/namespaces/0/interfaces/0';
+      const nestedInterfaceInstancePath = '/namespaces/0/namespaces/0/interface';
       const nestedInterfaceErrorObject: ErrorObject = {
-        instancePath,
+        instancePath: nestedInterfaceInstancePath,
         keyword: 'additionalProperties',
         params: {},
         schemaPath: '#/additionalProperties',
@@ -1204,6 +1204,81 @@ describe('tree', () => {
       const tree = createTreeModel(nodes, '/namespaces', new Map([[instancePath, [existingError]]]));
 
       expect(tree).toEqual(expected);
+    });
+  });
+
+  describe('validation errors of own properties', () => {
+    const createError = (instancePath: string): ErrorObject => ({
+      instancePath,
+      keyword: 'type',
+      params: {},
+      schemaPath: '#/type',
+      message: 'must be integer',
+    });
+
+    it('should attach errors of namespace properties to the namespace but not errors of its children', () => {
+      const nodes: Namespace[] = [
+        {
+          name: 'Namespace',
+          namespaces: [{ name: 'Nested namespace' }],
+          interface: { name: 'Interface' },
+          methods: [methodMock],
+        },
+      ];
+      const ownPropertyError = createError('/namespaces/0/major_version');
+      const ownCollectionError = createError('/namespaces/0/events');
+      const nestedNamespaceError = createError('/namespaces/0/namespaces/0/major_version');
+      const interfaceError = createError('/namespaces/0/interface/major_version');
+      const methodError = createError('/namespaces/0/methods/0/name');
+
+      const [namespace] = createTreeModel(
+        nodes,
+        '/namespaces',
+        new Map([
+          [ownPropertyError.instancePath, [ownPropertyError]],
+          [ownCollectionError.instancePath, [ownCollectionError]],
+          [nestedNamespaceError.instancePath, [nestedNamespaceError]],
+          [interfaceError.instancePath, [interfaceError]],
+          [methodError.instancePath, [methodError]],
+        ]),
+      );
+      const [interfaceNode, nestedNamespace, method] = namespace.children!;
+
+      expect(namespace.validationErrors).toEqual([ownPropertyError, ownCollectionError]);
+      expect(interfaceNode.validationErrors).toEqual([interfaceError]);
+      expect(nestedNamespace.validationErrors).toEqual([nestedNamespaceError]);
+      expect(method.validationErrors).toEqual([methodError]);
+    });
+
+    it('should attach errors of interface properties to the interface but not errors of its children', () => {
+      const nodes: Namespace[] = [{ name: 'Namespace', interface: { name: 'Interface', methods: [methodMock] } }];
+      const interfaceError = createError('/namespaces/0/interface/minor_version');
+      const methodError = createError('/namespaces/0/interface/methods/0/name');
+
+      const [namespace] = createTreeModel(
+        nodes,
+        '/namespaces',
+        new Map([
+          [interfaceError.instancePath, [interfaceError]],
+          [methodError.instancePath, [methodError]],
+        ]),
+      );
+      const [interfaceNode] = namespace.children!;
+
+      expect(namespace.validationErrors).toBeUndefined();
+      expect(interfaceNode.validationErrors).toEqual([interfaceError]);
+      expect(interfaceNode.children![0].validationErrors).toEqual([methodError]);
+    });
+
+    it('should not attach errors of a sibling whose index starts with the same digits', () => {
+      const methods: Method[] = Array.from({ length: 11 }, (_, index) => ({ ...methodMock, name: `Method ${index}` }));
+      const nodes: Namespace[] = [{ name: 'Namespace', methods }];
+      const methodError = createError('/namespaces/0/methods/10/name');
+
+      const [namespace] = createTreeModel(nodes, '/namespaces', new Map([[methodError.instancePath, [methodError]]]));
+
+      expect(namespace.children![1].validationErrors).toBeUndefined();
+      expect(namespace.children![10].validationErrors).toEqual([methodError]);
     });
   });
 
