@@ -18,7 +18,9 @@ export default [
       ecmaVersion: 'latest',
       sourceType: 'module',
     },
-    rules: {},
+    rules: {
+      'no-undef': 'off', // TypeScript already checks undefined identifiers
+    },
   },
   {
     files: ['**/*.{ts,tsx}'],
@@ -38,7 +40,16 @@ export default [
           html: {
             void: 'always',
             normal: 'never',
+            component: 'any', // handled by vue/no-restricted-syntax below, so <slot></slot> can keep its closing tag
           },
+        },
+      ],
+      // the web component export relies on explicit closing tags for <slot></slot> and custom elements; all other empty components must self-close
+      'vue/no-restricted-syntax': [
+        'error',
+        {
+          selector: "VElement[rawName=/^[A-Z]/][children.length=0][startTag.selfClosing=false]",
+          message: 'Empty components must be self-closing.',
         },
       ],
       'vue/singleline-html-element-content-newline': 'off',

@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lmdb: false
+  msgpackr-extract: false

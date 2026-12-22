@@ -25,7 +25,7 @@ export const parseSpecifications = (specifications: IfexSpecificationItem[]): Pa
 
       parsedSpecifications.push(...parsedSpecificationDocuments);
     } catch (error) {
-      throw Error(`Error parsing ${specification.filename}: ${error}`);
+      throw new Error(`Error parsing ${specification.filename}: ${error}`, { cause: error });
     }
   }
 

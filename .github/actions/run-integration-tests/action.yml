@@ -20,10 +20,10 @@ runs:
     - uses: actions/checkout@v4
 
     - name: Install pnpm
-      uses: pnpm/action-setup@v2
+      uses: pnpm/action-setup@v6
       id: pnpm-install
       with:
-        version: 10.4.1
+        version: 12
         run_install: false
 
     - name: Install Node.js
@@ -38,7 +38,7 @@ runs:
       run: pnpm install --frozen-lockfile
 
     - name: Install Playwright Browsers
-      if: steps.cache-playwright.outputs.cache-hit != 'true'
+      if: steps.pnpm-install.outputs.cache-hit != 'true'
       shell: bash
       run: pnpm exec playwright install --with-deps
 
