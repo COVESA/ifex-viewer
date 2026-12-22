@@ -3420,7 +3420,7 @@ exports[`specification-model > should create viewer model for one file with vali
 }
 `;
 
-exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'array items of the wrong type' 1`] = `
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for array items of the wrong type 1`] = `
 [
   {
     "instancePath": "/namespaces/0/events/0/input/0",
@@ -3434,7 +3434,7 @@ exports[`specification-model > when the specification violates the IFEX schema >
 ]
 `;
 
-exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'missing required properties' 1`] = `
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for missing required properties 1`] = `
 [
   {
     "instancePath": "/namespaces/0/methods/0",
@@ -3457,7 +3457,7 @@ exports[`specification-model > when the specification violates the IFEX schema >
 ]
 `;
 
-exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'value matching none of the allowed ty…' 1`] = `
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for value matching none of the allowed types 1`] = `
 [
   {
     "instancePath": "/namespaces/0/enumerations/0/options/0/value",
@@ -3487,7 +3487,7 @@ exports[`specification-model > when the specification violates the IFEX schema >
 ]
 `;
 
-exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for 'wrong type' 1`] = `
+exports[`specification-model > when the specification violates the IFEX schema > should report validation errors for wrong type 1`] = `
 [
   {
     "instancePath": "/namespaces/0/methods/0/description",
