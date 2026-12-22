@@ -80,6 +80,31 @@ describe('specification-model', () => {
     expect(customLayer.children![0].validationErrors).toBeUndefined();
   });
 
+  it('should attach schema errors of root and namespace properties to the respective node', () => {
+    uuidSpy.mockReturnValue('uuid');
+    const given: IfexSpecificationItem[] = [
+      {
+        filename: 'api.yml',
+        content: `
+name: "GalacticEmpire"
+major_version: "one"
+namespaces:
+  - name: "GalacticEmpire"
+    major_version: "two"
+    events:
+      - name: "DeathStarDestroyed"
+        `,
+      },
+    ];
+
+    const [coreLayer] = getViewerModel(given).layeredView;
+    const [namespace] = coreLayer.children!;
+
+    expect(coreLayer.validationErrors).toEqual([expect.objectContaining({ instancePath: '/major_version', message: 'must be integer' })]);
+    expect(namespace.validationErrors).toEqual([expect.objectContaining({ instancePath: '/namespaces/0/major_version', message: 'must be integer' })]);
+    expect(namespace.children![0].validationErrors).toBeUndefined();
+  });
+
   it('should use file type as root node name', () => {
     uuidSpy.mockReturnValue('uuid');
     const filetype = 'IFEX Core IDL';
