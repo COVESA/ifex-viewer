@@ -1,0 +1,10 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lmdb: false
+  msgpackr-extract: false
+overrides:
+  # vitepress 1.x pins vite 5, which is outdated; force the same vite 7 already used elsewhere in the tree
+  'vitepress>vite': 7.3.8
+  'vitepress>@vitejs/plugin-vue': 6.1.1

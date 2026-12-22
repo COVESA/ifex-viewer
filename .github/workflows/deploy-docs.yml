@@ -33,7 +33,7 @@ jobs:
         uses: pnpm/action-setup@v6.0.9
         id: pnpm-install
         with:
-          version: 10.4.1
+          version: 12
           run_install: false
 
       - name: Install Node.js
