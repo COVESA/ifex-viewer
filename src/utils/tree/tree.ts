@@ -8,6 +8,35 @@ import { Enumeration, Event, Interface, Method, Namespace, Property, Struct, Typ
 import { ErrorObject } from 'ajv';
 import { NodeType, IFEXTreeModelNode } from '../../types/node';
 
+const NAMESPACE_CHILD_COLLECTIONS = ['namespaces', 'interface', 'methods', 'events', 'structs', 'enumerations', 'typedefs', 'properties'];
+const INTERFACE_CHILD_COLLECTIONS = NAMESPACE_CHILD_COLLECTIONS.filter(collection => collection !== 'interface');
+export const ROOT_CHILD_COLLECTIONS = ['namespaces'];
+
+const isPathOrSubPath = (key: string, nodePath: string) => key === nodePath || key.startsWith(`${nodePath}/`);
+
+/**
+ * Returns the validation errors that belong to the node itself (the node path or any of its own
+ * properties, e.g. '/namespaces/0/major_version'), excluding errors that belong to child tree nodes
+ * (e.g. '/namespaces/0/methods/1/...' or '/namespaces/0/interface/...').
+ */
+export const getOwnValidationErrors = (nodePath: string, validationErrors: Map<string, ErrorObject[]>, childCollections: string[]): ErrorObject[] => {
+  const ownValidationErrors: ErrorObject[] = [];
+
+  validationErrors.forEach((errors, key) => {
+    if (!isPathOrSubPath(key, nodePath)) return;
+
+    const [collection, ...rest] = key.slice(nodePath.length + 1).split('/');
+    // 'interface' is a single object, so any path below it belongs to the interface node. Other collections are
+    // arrays; only paths pointing into an item belong to a child, an error on the collection itself stays here.
+    const belongsToChild = childCollections.includes(collection) && (collection === 'interface' || rest.length > 0);
+    if (!belongsToChild) {
+      ownValidationErrors.push(...errors);
+    }
+  });
+
+  return ownValidationErrors;
+};
+
 const getLeafValidationErrors = (currentNodePath: string, validationErrors: Map<string, ErrorObject[]>) => {
   let matchingValidationErrors: ErrorObject[] = [];
 
@@ -17,9 +46,8 @@ const getLeafValidationErrors = (currentNodePath: string, validationErrors: Map<
     // These errors need to be included in the leaf node's error object. For instance, an error might be
     // present at a deeper level in the path, such as '/namespaces/0/methods/1/input/0'. However, the
     // current node's path is '/namespaces/0/methods/1'. To ensure we capture all relevant errors,
-    // we must check not only the exact match of the current node's path but also any sub-paths wich
-    // start with currentNodePath.
-    const keyMatchesPath = key.startsWith(currentNodePath);
+    // we must check not only the exact match of the current node's path but also any sub-paths.
+    const keyMatchesPath = isPathOrSubPath(key, currentNodePath);
     if (keyMatchesPath) {
       const errors = validationErrors.get(key) || [];
       matchingValidationErrors.push(...errors);
@@ -100,11 +128,12 @@ export const createTreeModel = (
   if (!Array.isArray(nodes)) return [];
 
   return nodes.map((node, currNodeIndex): IFEXTreeModelNode => {
-    const currentPath = `${path}/${currNodeIndex}`;
+    // An interface is a single object (not an array), so its path has no index.
+    const currentPath = isInterface ? path : `${path}/${currNodeIndex}`;
     const children = [];
 
     if (!isInterface && (node as Namespace).interface) {
-      children.push(...createTreeModel([(node as Namespace).interface!], `${currentPath}/interfaces`, validationErrors, true));
+      children.push(...createTreeModel([(node as Namespace).interface!], `${currentPath}/interface`, validationErrors, true));
     }
 
     children.push(...createTreeModel(node.namespaces || [], `${currentPath}/namespaces`, validationErrors));
@@ -128,10 +157,7 @@ export const createTreeModel = (
       node,
     };
 
-    // For namespaces or instances we use only the validation errors where the instance path
-    // is an exact match otherwise we would get all validation errors from the respective leafs
-    // as well.
-    const matchingValidationErrors = validationErrors.get(currentPath);
+    const matchingValidationErrors = getOwnValidationErrors(currentPath, validationErrors, isInterface ? INTERFACE_CHILD_COLLECTIONS : NAMESPACE_CHILD_COLLECTIONS);
     if (matchingValidationErrors?.length) {
       treeModelNode.validationErrors = matchingValidationErrors;
     }

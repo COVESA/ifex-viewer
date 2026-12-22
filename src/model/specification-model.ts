@@ -5,7 +5,7 @@
 
 import { IFEXCoreIDL } from '../types/ifex-core';
 import { v4 as uuid } from 'uuid';
-import { createTreeModel } from '../utils/tree/tree';
+import { createTreeModel, getOwnValidationErrors, ROOT_CHILD_COLLECTIONS } from '../utils/tree/tree';
 import validate from 'virtual:ifex-validator';
 import { ErrorObject } from 'ajv';
 import { IFEXTreeModelNode } from '../types/node';
@@ -39,13 +39,13 @@ const createCoreLayerTreeModelNode = (coreLayer: ParsedIfexSpecificationItem): I
     });
   }
 
-  const rootLevelValidationError = mergedValidationErrors.get(''); // empty string = root element
+  const rootLevelValidationErrors = getOwnValidationErrors('', mergedValidationErrors, ROOT_CHILD_COLLECTIONS); // empty string = root element
 
   return {
     id: uuid(),
     node: { ...coreLayer.content, name: getLayerName(coreLayer.content.filetype, coreLayer.content.name, coreLayer.filename) }, // TODO: adjust test and check file types in doc
     type: 'api',
-    validationErrors: rootLevelValidationError || [],
+    validationErrors: rootLevelValidationErrors,
     children: [...createTreeModel(coreLayer.content.namespaces || [], '/namespaces', mergedValidationErrors)],
   };
 };
