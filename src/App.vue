@@ -5,8 +5,9 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
 <template>
   <div
     data-testid="ifex-viewer-container"
-    :class="currentSidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse'"
-    class="h-full flex min-h-full border border-gray-300 dark:border-gray-200 rounded-md overflow-hidden"
+    :data-color-mode="isDarkMode ? 'dark' : 'light'"
+    :class="[currentSidenavPosition === 'left' ? 'flex-row' : 'flex-row-reverse', { dark: isDarkMode }]"
+    class="font-sans h-full flex min-h-full border border-outline dark:border-outline-dark rounded-viewer overflow-hidden"
   >
     <template v-if="activeView?.length">
       <span class="sr-only" role="status" aria-atomic="true">{{ selectionAnnouncement }}</span>
@@ -16,12 +17,19 @@ SPDX-FileCopyrightText: © 2025 Mercedes-Benz Tech Innovation GmbH
         :show-tabs="hasMoreThanOneLayer"
         :sidenav-position="currentSidenavPosition"
         :search-shortcut="searchShortcut"
+        :hide-logo="hideLogo"
         @node-selected="onNodeSelected"
         @view-tab-changed="viewerModelStore.changeSelectedView"
         @sidenav-position-changed="changeSidenavPosition"
-      />
+      >
+        <template #logo>
+          <slot name="logo">
+            <IfexLogo />
+          </slot>
+        </template>
+      </Sidenav>
 
-      <div class="flex justify-center w-full pt-6 px-8 bg-white dark:bg-gray-800 overflow-auto scrollbar-gutter">
+      <div class="flex justify-center w-full pt-6 px-8 bg-surface dark:bg-surface-dark overflow-auto scrollbar-gutter">
         <div class="w-full max-w-5xl flex flex-col gap-2">
           <Breadcrumbs :breadcrumbs="breadcrumbs" @breadcrumb-selected="onBreadcrumbSelected" />
           <div ref="detailPageContainer" data-testid="detail-page-container">
@@ -64,14 +72,21 @@ import { ExclamationTriangleIcon } from '@heroicons/vue/20/solid';
 import { useComplexDatatypesStore } from './stores/complex-datatypes/complex-datatypes.store.ts';
 import { useViewerModelStore } from './stores/viewer-model/viewer-model.store.ts';
 import { storeToRefs } from 'pinia';
+import { usePreferredDark } from '@vueuse/core';
+import IfexLogo from './components/shared/components/icons/IfexLogo.vue';
 
 const {
   specifications,
   searchShortcut,
+  colorMode = 'light',
+  hideLogo = false,
   layout = {
     sidenavPosition: 'left',
   },
 } = defineProps<IfexViewerProps>();
+
+const prefersDark = usePreferredDark();
+const isDarkMode = computed(() => colorMode === 'dark' || (colorMode === 'auto' && prefersDark.value));
 
 const viewerModelStore = useViewerModelStore();
 const { viewerModel, activeView, viewerModelWithoutApi } = storeToRefs(viewerModelStore);

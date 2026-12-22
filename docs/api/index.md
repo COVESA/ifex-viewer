@@ -67,6 +67,24 @@ viewer.searchShortcut = {
 };
 ```
 
+### `colorMode?: 'light' | 'dark' | 'auto'`
+
+Sets the color mode of the viewer. Can also be set via the `color-mode` attribute. `auto` follows the user's operating system preference. Default is `light`.
+
+```html
+<ifex-viewer color-mode="dark"></ifex-viewer>
+```
+
+See [Customization](/guide/integration/customization) for CSS custom properties to style the viewer.
+
+### `hideLogo?: boolean`
+
+Hides the logo at the top of the sidenav, including content passed to the [`logo` slot](#logo). Can also be set via the `hide-logo` attribute. Default is `false`.
+
+```html
+<ifex-viewer hide-logo></ifex-viewer>
+```
+
 ## Events
 
 ### `specloaded`
@@ -155,6 +173,20 @@ It's recommended to listen to the `specloaded` event first to ensure that the sp
 ## Slots
 
 [Slots](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot) are used to customize the viewer's content. The following slots are available:
+
+### Logo
+
+**Slot name: `logo`**
+
+Replaces the IFEX logo at the top of the sidenav.
+
+```html
+<ifex-viewer>
+  <img slot="logo" src="/my-company-logo.svg" alt="My Company APIs" />
+</ifex-viewer>
+```
+
+To hide the logo, use the [`hideLogo`](#hidelogo-boolean) property.
 
 ### Headline of a detail page
 

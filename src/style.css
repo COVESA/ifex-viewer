@@ -8,15 +8,12 @@
 
 @theme {
   --font-*: initial;
-  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-primary: #28819d;
-  --color-primary-light: #2f94b6;
 
   --color-gray-100: #f4f4f4;
   --color-gray-200: #dbdbdb;
@@ -74,6 +71,51 @@
   --tw-inset-ring-shadow: 0 0 #0000;
   --tw-ring-offset-shadow: 0 0 #0000;
   --tw-ring-shadow: 0 0 #0000;
+}
+
+@theme inline {
+  /*
+    Public customization tokens (--ifex-*). Consumers set them on the <ifex-viewer> element.
+    Tokens with a dark-mode counterpart use the --ifex-dark-* prefix. See docs/guide/integration/customization.md.
+    `inline` makes utilities reference the --ifex-* variable directly, so it is resolved on the element itself
+    (inheriting from <ifex-viewer> or any ancestor) instead of once on :root/:host.
+  */
+  --font-sans: var(--ifex-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  --color-primary: var(--ifex-color-primary, #28819d);
+  --color-primary-light: var(--ifex-color-primary, #2f94b6);
+  --radius-viewer: var(--ifex-border-radius, 0.375rem);
+
+  --color-surface: var(--ifex-content-background, #ffffff);
+  --color-surface-dark: var(--ifex-dark-content-background, #262626);
+  --color-sidenav: var(--ifex-sidenav-background, #f4f4f4);
+  --color-sidenav-dark: var(--ifex-dark-sidenav-background, #1a1a1a);
+  --color-outline: var(--ifex-border-color, #bbbbbb);
+  --color-outline-dark: var(--ifex-dark-border-color, #dbdbdb);
+
+  --color-badge-method-bg: var(--ifex-badge-method-background, #745f00);
+  --color-badge-method-text: var(--ifex-badge-method-color, #fce066);
+  --color-badge-event-bg: var(--ifex-badge-event-background, #013c6b);
+  --color-badge-event-text: var(--ifex-badge-event-color, #66bbfd);
+  --color-badge-struct-bg: var(--ifex-badge-struct-background, #262626);
+  --color-badge-struct-text: var(--ifex-badge-struct-color, #bbbbbb);
+  --color-badge-struct-bg-dark: var(--ifex-badge-struct-background, #bbbbbb);
+  --color-badge-struct-text-dark: var(--ifex-badge-struct-color, #262626);
+  --color-badge-interface-bg: var(--ifex-badge-interface-background, #013c6b);
+  --color-badge-interface-text: var(--ifex-badge-interface-color, #9ad2fe);
+  --color-badge-namespace-bg: var(--ifex-badge-namespace-background, #008dfc);
+  --color-badge-namespace-text: var(--ifex-badge-namespace-color, #cce8ff);
+  --color-badge-primitive-type-bg: var(--ifex-badge-primitive-type-background, #0d4013);
+  --color-badge-primitive-type-text: var(--ifex-badge-primitive-type-color, #7ac883);
+  --color-badge-complex-type-bg: var(--ifex-badge-complex-type-background, #262626);
+  --color-badge-complex-type-text: var(--ifex-badge-complex-type-color, #bbbbbb);
+  --color-badge-complex-type-bg-dark: var(--ifex-badge-complex-type-background, #bbbbbb);
+  --color-badge-complex-type-text-dark: var(--ifex-badge-complex-type-color, #262626);
+  --color-badge-enumeration-bg: var(--ifex-badge-enumeration-background, #4f4f4f);
+  --color-badge-enumeration-text: var(--ifex-badge-enumeration-color, #dbdbdb);
+  --color-badge-typedef-bg: var(--ifex-badge-typedef-background, #696969);
+  --color-badge-typedef-text: var(--ifex-badge-typedef-color, #f4f4f4);
+  --color-badge-property-bg: var(--ifex-badge-property-background, #bbbbbb);
+  --color-badge-property-text: var(--ifex-badge-property-color, #262626);
 }
 
 @layer base {

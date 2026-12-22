@@ -18,6 +18,8 @@ import ErrorMarkerWithMessage from './ErrorMarkerWithMessage';
 import { useEditorSync } from './composables/use-editor-sync';
 import { useEditorResizing } from './composables/use-editor-resizing.js';
 import { useStorage, useFileDialog } from '@vueuse/core';
+import CustomizationPanel from './CustomizationPanel.vue';
+import { createDefaultCustomization, CustomizationState, getChangedCustomProperties } from './customization-options';
 
 const codemirrorInstance = useTemplateRef<HTMLElement>('editor');
 const viewerRef = useTemplateRef<HTMLElement>('viewer');
@@ -108,6 +110,17 @@ watch(selectedEditorNode, newValue => {
 const SCROLL_CONTAINER_ID = 'scroll-container';
 
 const { editorSize, ifexViewerSize, startResizing } = useEditorResizing(codemirrorInstance);
+
+// Customization options. Color mode 'docs' follows the theme of the documentation page.
+const customization = ref<CustomizationState>(createDefaultCustomization());
+const viewerColorMode = computed(() => {
+  const { colorMode } = customization.value;
+  return colorMode === 'docs' ? (isDark.value ? 'dark' : 'light') : colorMode;
+});
+const viewerStyle = computed(() => ({
+  width: ifexViewerSize.value + 'px',
+  ...getChangedCustomProperties(customization.value),
+}));
 
 const calculateSizes = () => {
   const parentElement = document.getElementById(SCROLL_CONTAINER_ID)?.parentElement;
@@ -270,19 +283,26 @@ watch(files, async newFiles => {
         <input v-model="syncEditorPosition" type="checkbox" name="sync-editor-position" />
         Sync cursor position with viewer
       </label>
+      <div class="separator"></div>
+      <CustomizationPanel v-model="customization" />
     </div>
     <div class="playground-container">
       <div :id="SCROLL_CONTAINER_ID" ref="editor" class="editor" :style="{ width: editorSize + 'px' }"></div>
       <div class="resizer" data-testid="resizer" @mousedown="startResizing"></div>
       <div v-if="mounted" class="ifex-viewer-playground-container" :style="{ width: ifexViewerSize + 'px' }">
-        <!-- eslint-disable-next-line vue/html-self-closing -->
         <ifex-viewer
           ref="viewer"
-          :style="{ width: ifexViewerSize + 'px' }"
+          :style="viewerStyle"
           :specifications="ifexSpecificationItems"
           :layout="{ sidenavPosition: 'right' }"
-          :class="isDark ? 'ifex-viewer-playground dark' : 'ifex-viewer-playground'"
-        ></ifex-viewer>
+          :color-mode="viewerColorMode"
+          :hide-logo="customization.hideLogo"
+          class="ifex-viewer-playground"
+        >
+          <!-- Native web component slot, not a Vue slot -->
+          <!-- eslint-disable-next-line vue/no-deprecated-slot-attribute -->
+          <span v-if="customization.logoText.trim()" slot="logo" class="playground-logo">{{ customization.logoText }}</span>
+        </ifex-viewer>
       </div>
     </div>
   </div>
@@ -333,8 +353,16 @@ watch(files, async newFiles => {
 
 .action-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+
+.playground-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  /* Slotted content is styled by the host page; the primary color stays readable in both color modes */
+  color: var(--ifex-color-primary, #28819d);
 }
 
 .separator {

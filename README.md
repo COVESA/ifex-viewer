@@ -56,10 +56,10 @@
 - Easy usage: You can simply use the ifex viewer in any framework because it's a web component.
 - Supports multiple files: You can pass multiple files to the viewer and it will render them all.
 - Supports custom and deployment layers: You can define custom layers and deployment layers in your specification and the viewer will render them.
+- Customizability: Style the viewer with a light/dark/auto color mode, CSS custom properties, badge colors and your own logo
 
 **Coming soon:**
 
-- Customizability: Style the ifex viewer for your indidivdual needs
 - Internationalization: Provides different languages
 
 > [!TIP]

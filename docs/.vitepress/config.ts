@@ -30,6 +30,7 @@ export default defineConfig({
             items: [
               { text: 'Getting started', link: 'integration/getting-started' },
               { text: 'Usage', link: 'integration/usage' },
+              { text: 'Customization', link: 'integration/customization' },
             ],
           },
         ],

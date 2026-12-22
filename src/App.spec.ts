@@ -5,7 +5,7 @@
 
 import { render, screen, within } from '@testing-library/vue';
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import App from './App.vue';
 import { getTestOptions } from './tests/base-test-options';
@@ -1033,6 +1033,92 @@ namespaces:
 
       expect(within(getHeadline()).getByText('Starship')).toBeInTheDocument();
       expect(within(getHeadline()).queryByText('Battleship')).not.toBeInTheDocument();
+    });
+  });
+  describe('customization', () => {
+    const props: IfexViewerProps = { specifications: [specificationItemMock], layout: { sidenavPosition: 'left' } };
+
+    const mockPrefersDark = (matches: boolean) =>
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn().mockImplementation((query: string) => ({ matches, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      );
+
+    const expectColorMode = (mode: 'light' | 'dark') => {
+      const container = screen.getByTestId('ifex-viewer-container');
+      expect(container).toHaveAttribute('data-color-mode', mode);
+      if (mode === 'dark') {
+        expect(container).toHaveClass('dark');
+      } else {
+        expect(container).not.toHaveClass('dark');
+      }
+    };
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('should render in light mode by default even when the system prefers dark', () => {
+      mockPrefersDark(true);
+
+      renderComponent(props);
+
+      expectColorMode('light');
+    });
+
+    it('should render in light mode when color mode is light even when the system prefers dark', () => {
+      mockPrefersDark(true);
+
+      renderComponent({ ...props, colorMode: 'light' });
+
+      expectColorMode('light');
+    });
+
+    it('should render in dark mode when color mode is dark', () => {
+      renderComponent({ ...props, colorMode: 'dark' });
+
+      expectColorMode('dark');
+    });
+
+    it.each<{ prefersDark: boolean; expected: 'light' | 'dark' }>([
+      { prefersDark: true, expected: 'dark' },
+      { prefersDark: false, expected: 'light' },
+    ])('should render $expected mode when color mode is auto and the system prefers dark: $prefersDark', ({ prefersDark, expected }) => {
+      mockPrefersDark(prefersDark);
+
+      renderComponent({ ...props, colorMode: 'auto' });
+
+      expectColorMode(expected);
+    });
+
+    it('should switch color mode when the prop changes', async () => {
+      const { rerender } = renderComponent({ ...props, colorMode: 'light' });
+      expectColorMode('light');
+
+      await rerender({ ...props, colorMode: 'dark' });
+
+      expectColorMode('dark');
+    });
+
+    it('should show the default IFEX logo when no logo slot is provided', () => {
+      renderComponent(props);
+
+      expect(screen.getByRole('img', { name: 'IFEX Logo' })).toBeInTheDocument();
+    });
+
+    it('should replace the IFEX logo with the logo slot content', () => {
+      renderComponent(props, { logo: '<span>My Company</span>' });
+
+      expect(within(screen.getByTestId('sidenav')).getByText('My Company')).toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
+    });
+
+    it('should hide the logo when hideLogo is set', () => {
+      renderComponent({ ...props, hideLogo: true }, { logo: '<span>My Company</span>' });
+
+      expect(screen.queryByRole('img', { name: 'IFEX Logo' })).not.toBeInTheDocument();
+      expect(screen.queryByText('My Company')).not.toBeInTheDocument();
+      expect(screen.getByTitle('Change the position of the side-navigation')).toBeInTheDocument();
     });
   });
 });

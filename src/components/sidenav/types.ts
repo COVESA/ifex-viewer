@@ -13,6 +13,7 @@ export interface SidenavProps {
   showTabs?: boolean;
   sidenavPosition: SidenavPosition;
   searchShortcut?: IfexViewerSearchShortcut;
+  hideLogo?: boolean;
 }
 
 export interface TreeNode {

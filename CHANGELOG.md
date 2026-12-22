@@ -1,5 +1,15 @@
 # IFEX Viewer Changelog
 
+## Unreleased
+
+### Features
+
+- Customize the look of the viewer ([#151](https://github.com/COVESA/ifex-viewer/pull/151)):
+  - Choose a `light`, `dark` or `auto` (system preference) color mode via the `colorMode` property / `color-mode` attribute. Default is `light`.
+  - Style the viewer with `--ifex-*` CSS custom properties for primary color, font family, border radius, light and dark surfaces, and badge colors.
+  - Replace the IFEX logo via the `logo` slot or hide it via the `hideLogo` property / `hide-logo` attribute.
+- Add a customization panel to the playground that copies the resulting CSS ([#151](https://github.com/COVESA/ifex-viewer/pull/151)).
+
 ## v1.5.0 (2026-12-21)
 
 ### Features
