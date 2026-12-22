@@ -182,6 +182,7 @@ const reset = () => {
 }
 
 fieldset {
+  flex-shrink: 0;
   border: 1px solid var(--vp-c-divider);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem 0.75rem;
@@ -245,6 +246,10 @@ input[type='color'] {
 }
 
 .css-preview {
+  /* Prevent the flex column from squeezing the preview when the panel hits its max-height */
+  flex-shrink: 0;
+  min-height: 6rem;
+  max-height: 16rem;
   margin: 0;
   padding: 0.75rem;
   font-size: 0.8rem;
