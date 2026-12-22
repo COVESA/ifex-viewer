@@ -18,9 +18,6 @@ importers:
       '@vueuse/core':
         specifier: 13.9.0
         version: 13.9.0(vue@3.5.47(typescript@6.0.3))
-      ajv:
-        specifier: 8.20.0
-        version: 8.20.0
       highlight.js:
         specifier: 11.13.0
         version: 11.13.0
@@ -130,6 +127,9 @@ importers:
       '@vue/test-utils':
         specifier: 2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
       codemirror:
         specifier: 6.0.2
         version: 6.0.2
