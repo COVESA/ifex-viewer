@@ -1,6 +1,6 @@
 # IFEX Viewer Changelog
 
-## Unreleased
+## v1.6.0 (2026-12-22)
 
 ### Features
 
@@ -9,6 +9,14 @@
   - Style the viewer with `--ifex-*` CSS custom properties for primary color, font family, border radius, light and dark surfaces, and badge colors.
   - Replace the IFEX logo via the `logo` slot or hide it via the `hideLogo` property / `hide-logo` attribute.
 - Add a customization panel to the playground that copies the resulting CSS ([#151](https://github.com/COVESA/ifex-viewer/pull/151)).
+
+### Improvements
+
+- Reduce the viewer bundle size by precompiling schema validation and excluding development code ([#154](https://github.com/COVESA/ifex-viewer/pull/154)).
+
+### Bug Fixes
+
+- Show validation errors on root, namespace, and interface properties, and prevent errors from appearing on unrelated nodes ([#155](https://github.com/COVESA/ifex-viewer/pull/155)).
 
 ## v1.5.0 (2026-12-21)
 
